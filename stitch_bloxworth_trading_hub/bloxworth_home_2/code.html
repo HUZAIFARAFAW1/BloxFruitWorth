@@ -1,0 +1,575 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"error":"#ffb4ab","inverse-on-surface":"#303034","surface-container-high":"#2a292d","on-surface":"#e5e1e6","surface-variant":"#353438","status-error":"#ff5252","secondary-fixed":"#ffd9e1","tertiary-fixed-dim":"#e8c423","inverse-primary":"#00696f","on-tertiary-container":"#725e00","brand-discord":"#5865F2","surface-container-lowest":"#0e0e11","on-primary-container":"#006a70","on-error":"#690005","on-tertiary-fixed-variant":"#554500","surface-dim":"#131316","on-background":"#e5e1e6","on-tertiary":"#3b2f00","surface-tint":"#00dce6","inverse-surface":"#e5e1e6","on-error-container":"#ffdad6","primary":"#e0fdff","background":"#131316","surface-alt":"#05070d","outline-variant":"#3a494b","on-secondary-container":"#590028","secondary-fixed-dim":"#ffb1c4","on-secondary":"#65002e","primary-fixed":"#6ff6ff","accent-gold":"#ffd700","on-primary-fixed-variant":"#004f53","tertiary":"#fff6e4","status-success":"#00e676","outline":"#849495","brand-roblox":"#00A2FF","on-surface-variant":"#b9cacb","secondary":"#ffb1c4","on-primary":"#00373a","primary-fixed-dim":"#00dce6","surface":"#131316","on-primary-fixed":"#002022","surface-container":"#201f23","error-container":"#93000a","tertiary-container":"#fed83a","on-secondary-fixed":"#3f001a","surface-container-low":"#1b1b1f","primary-container":"#00f2fe","tertiary-fixed":"#ffe173","surface-bright":"#39393c","on-tertiary-fixed":"#221b00","surface-container-highest":"#353438","surface-glass":"#0e121b","on-secondary-fixed-variant":"#8f0044","secondary-container":"#ff4a8d"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"24px","margin-mobile":"16px","margin-desktop":"48px","max-width":"1280px","unit":"4px"},"fontFamily":{"headline-md":["Geist"],"headline-lg":["Geist"],"label-sm":["JetBrains Mono"],"body-md":["Geist"],"headline-lg-mobile":["Geist"],"label-md":["JetBrains Mono"],"display-lg":["Geist"],"body-lg":["Geist"]},"fontSize":{"headline-md":["24px",{"lineHeight":"1.3","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"1.2","fontWeight":"700"}],"label-sm":["12px",{"lineHeight":"1.2","fontWeight":"500"}],"body-md":["16px",{"lineHeight":"1.5","fontWeight":"400"}],"headline-lg-mobile":["24px",{"lineHeight":"1.2","fontWeight":"700"}],"label-md":["14px",{"lineHeight":"1.2","letterSpacing":"0.05em","fontWeight":"500"}],"display-lg":["48px",{"lineHeight":"1.1","letterSpacing":"-0.02em","fontWeight":"800"}],"body-lg":["18px",{"lineHeight":"1.6","fontWeight":"400"}]}}}}</script><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"></head><body class="bg-background font-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-[#08080b]/80 backdrop-blur-xl border-b border-white/5"><div class="h-16 w-full max-w-max-width mx-auto px-margin-mobile lg:px-margin-desktop flex items-center justify-between gap-4"><div class="flex items-center gap-3 shrink-0"><img alt="BloxWorth Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTfEM_nUYUt3GGVe347sw6MUnvaRmhQGixweUiUHpmBjD9IBU7__tvI-7NwCBjAgAPtpFhTqrwnRk6Br6Z78Wyq6nokmBm5k2__im3r1WAmt5FNTc0SFA5bQMc3BceSpIZnk5AdTfpMzTY_CDxcfy-85hw7Q_kvhmpeJQd706Qk2Lc3KvawfUpjLmgnSbUZRhTs4VUcpxaiZgdYJXmIzco9zmtd4w7JuDheXuYG38V9TFyPlIHXipvtxyVze7m8CiC8jgwJCQyGuls"><span class="font-headline-md text-headline-md tracking-tight text-on-surface">BloxWorth</span></div><nav class="hidden lg:flex items-center gap-8 px-6 flex-1 justify-center" data-active-classes="text-primary-container"><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-colors" data-path="trade-ads" href="#">Trade Ads</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-colors" data-path="value-list" href="#">Value List</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-colors" data-path="calculator" href="#">Calculator</a><div class="relative group flex items-center cursor-pointer gap-1"><span class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary-container transition-colors">Community</span><span class="material-symbols-outlined text-sm text-on-surface-variant group-hover:text-primary-container">expand_more</span><div class="absolute top-full left-0 mt-2 w-48 bg-surface-container-highest backdrop-blur-2xl rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all py-2 border border-white/5"><a class="block px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:bg-white/5 hover:text-primary-container" data-path="trader-ratings" href="#">Trader Ratings</a><a class="block px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:bg-white/5 hover:text-primary-container" data-path="giveaways" href="#">Giveaways</a><a class="block px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:bg-white/5 hover:text-primary-container" data-path="donators" href="#">Top Donators</a></div></div><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-colors" data-path="all-items" href="#">All Items</a><span class="material-symbols-outlined text-on-surface-variant hover:text-primary-container cursor-pointer transition-colors ml-4">search</span></nav><div class="flex items-center gap-4"><a class="text-on-surface-variant hover:text-brand-discord transition-all hover:scale-110" href="#"><span class="material-symbols-outlined">hub</span></a><button class="px-6 py-2 bg-white/5 hover:bg-white/10 text-on-surface font-label-md text-label-md rounded-lg transition-all border border-white/10">Login</button><button class="lg:hidden text-on-surface"><span class="material-symbols-outlined">menu</span></button></div></div></header><main class="w-full pt-16"><div class="flex flex-col w-full overflow-x-hidden">
+<!-- Section 1: Hero -->
+<section class="relative w-full px-margin-mobile lg:px-margin-desktop py-20 lg:py-32 flex flex-col lg:flex-row items-center gap-12 lg:gap-24 overflow-visible">
+<!-- Decorative Overlays -->
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-primary-container/20 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="absolute top-1/2 -right-24 w-80 h-80 bg-secondary-container/20 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="relative z-10 flex-1 space-y-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-white/5 rounded-full border border-white/10">
+<span class="w-2 h-2 bg-primary-container rounded-full animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Powered by Cosmic Values</span>
+</div>
+<h1 class="font-display-lg text-[56px] lg:text-[84px] leading-[0.95] font-extrabold tracking-tighter bg-gradient-to-r from-primary-container via-secondary-container to-primary-container bg-clip-text text-transparent drop-shadow-2xl">
+        Blox Fruits <br> Values
+      </h1>
+<p class="max-w-xl font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+        The ultimate hub for Blox Fruits trading. Real-time data, community-driven insights, and the most accurate market analysis in the galaxy.
+      </p>
+<div class="flex flex-wrap gap-4">
+<button class="px-8 py-4 bg-primary-container/20 hover:bg-primary-container/30 text-primary-container font-label-md text-label-md rounded-xl transition-all hover:scale-105 border border-primary-container/30 backdrop-blur-md">
+          EXPLORE VALUES
+        </button>
+<button class="px-8 py-4 bg-white/5 hover:bg-white/10 text-on-surface font-label-md text-label-md rounded-xl transition-all border border-white/10">
+          VIEW CATALOG
+        </button>
+</div>
+<div class="flex items-center gap-10 pt-8">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-on-surface">41</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Fruits Tracked</span>
+</div>
+<div class="w-px h-10 bg-white/10"></div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-on-surface">Live</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Community Sourced</span>
+</div>
+<div class="w-px h-10 bg-white/10"></div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-on-surface">24/7</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Updated</span>
+</div>
+</div>
+</div>
+<div class="relative w-full lg:w-[480px] aspect-square group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/20 to-secondary-container/20 rounded-3xl blur-2xl group-hover:blur-3xl transition-all duration-500"></div>
+<div class="relative w-full h-full bg-surface-container-high rounded-3xl overflow-hidden border border-white/10 flex items-center justify-center p-8">
+<img class="w-full h-full object-contain drop-shadow-[0_0_50px_rgba(0,242,254,0.3)]" data-alt="A highly detailed 3D render of a mystical glowing fruit from Blox Fruits, sitting on a dark marble pedestal with neon cyan and fuchsia atmospheric lighting, floating particles, and cinematic volumetric fog. The fruit has intricate textures and a pulsating core." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZxx_U2_zTJytnPaT04gubDMOowP8mHeed5MpUQeomcOYU3W75V7XKSY28E2fCavsPvMlq5qkV3Tx1RKPwC-WhY1mOJiYmHbAK19rcmDirfPsnSGVSO5Uz2niLWjyhx4NSWoHl7bB6NJmwuG022-0AhRHFF6_m8oKNSM_6DFZVFNqrhVtX1Vkesq8BDuMTNP7s1p8fONM0soMmTv9DvRMf06xwQNc8D2gc3_YRX6C4oM_H_XfWF5iN40fZcCGV2lFyoC3JKHCmo15D">
+</div>
+<!-- Overlapping floating stats -->
+<div class="absolute -bottom-6 -left-6 bg-surface-glass backdrop-blur-xl p-4 rounded-2xl border border-white/10 shadow-2xl animate-bounce [animation-duration:4s]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-accent-gold/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-accent-gold">trending_up</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Market Trend</p>
+<p class="font-headline-md text-[18px] text-on-surface">+12.4% Today</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Trending -->
+<section class="w-full px-margin-mobile lg:px-margin-desktop py-16">
+<div class="flex items-center justify-between mb-10">
+<div class="flex items-center gap-4">
+<div class="w-2 h-8 bg-primary-container rounded-full"></div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Live Market / Trending</h2>
+</div>
+<a class="font-label-md text-label-md text-primary-container hover:underline" href="#">View All Movements</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="group bg-surface-glass backdrop-blur-md rounded-2xl p-6 border border-white/5 hover:border-primary-container/50 transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="px-3 py-1 bg-status-error/10 text-status-error text-[10px] font-bold uppercase rounded-md tracking-wider">Mythical</div>
+<div class="flex items-center gap-1 text-status-success font-label-md">
+<span class="material-symbols-outlined text-sm">trending_up</span> Rising
+          </div>
+</div>
+<div class="w-full aspect-square mb-6 flex items-center justify-center relative">
+<div class="absolute inset-0 bg-status-error/5 rounded-full blur-2xl group-hover:bg-status-error/10 transition-all"></div>
+<img class="w-32 h-32 object-contain relative z-10 group-hover:scale-110 transition-transform" data-alt="Icon of the Kitsune fruit from Blox Fruits, high quality vector style, glowing tails, blue and white aura." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeDYief_L1gQOGZZpO05FBjrW3q92xyzHysz4tvsDFdHW9tk8s8s59w3w493hjiHbDISH9Oejk9RWD2ckEBCMkHHex3YQbE8idUkuoPgI3FmRMXMJr9X3bCPtCyuaetJEqbpSEJJ_D7AUbW0ZSwwHKe4ANvPqgFKP0-QtyjKLVocbuUMDm2yDO9EQ5HZ9lTbrvtzCkH3qe7bRqS6OD1b8DjA8vpJWM4c96gPwqZ3VLBTKhfM64Z87MLiL7z7SKrYeeJLVFnWfwRebi">
+</div>
+<h3 class="font-headline-md text-[20px] text-on-surface mb-1">Kitsune</h3>
+<p class="font-label-md text-label-md text-accent-gold mb-4">680,000,000</p>
+<div class="space-y-2">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Demand</span>
+<span>10/10</span>
+</div>
+<div class="flex gap-1">
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Card 2: Leopard -->
+<div class="group bg-surface-glass backdrop-blur-md rounded-2xl p-6 border border-white/5 hover:border-primary-container/50 transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="px-3 py-1 bg-status-error/10 text-status-error text-[10px] font-bold uppercase rounded-md tracking-wider">Mythical</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm">horizontal_rule</span> Stable
+          </div>
+</div>
+<div class="w-full aspect-square mb-6 flex items-center justify-center relative">
+<img class="w-32 h-32 object-contain relative z-10 group-hover:scale-110 transition-transform" data-alt="Icon of the Leopard fruit from Blox Fruits, spots and glowing eyes, 3D game asset style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHuHkdSXssGRrL3YFetFttCeT69rrTu_AnMKwgJaQrYXRBWg5PV4rouq5hdxWSL37hTQnhzENq5h3YOVHT9U463CDFXTTA_5Il05_cAIBGNS4JFfzt7NWzjU9tm8bCZrO7byehk8_0AtuV-FqhZf8AVEGnOkhMixrpelnruAEygqvxj_pUgDkfq4XOMHRiZN_kUXi86PS46T3mab2YjUfZvnNizy_xWYu61WK9JCn7nEejfnT4G8YLzm5nyPyqfcg2Fzhskga-qw18">
+</div>
+<h3 class="font-headline-md text-[20px] text-on-surface mb-1">Leopard</h3>
+<p class="font-label-md text-label-md text-accent-gold mb-4">400,000,000</p>
+<div class="space-y-2">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Demand</span>
+<span>9/10</span>
+</div>
+<div class="flex gap-1">
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-white/10 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Card 3: Buddha -->
+<div class="group bg-surface-glass backdrop-blur-md rounded-2xl p-6 border border-white/5 hover:border-primary-container/50 transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="px-3 py-1 bg-secondary-container/10 text-secondary-container text-[10px] font-bold uppercase rounded-md tracking-wider">Legendary</div>
+<div class="flex items-center gap-1 text-status-success font-label-md">
+<span class="material-symbols-outlined text-sm">trending_up</span> Rising
+          </div>
+</div>
+<div class="w-full aspect-square mb-6 flex items-center justify-center relative">
+<img class="w-32 h-32 object-contain relative z-10 group-hover:scale-110 transition-transform" data-alt="Icon of the Buddha fruit from Blox Fruits, golden glow, religious aesthetic, high quality render." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjJZeiAA31S6mn2ZOstboCJ0hqgCGZ0CHidTVG0qHtrHIH3cQeRJxXjUqgv_drWykHYmXGxha8cEXGU8XWP_1fHMYTR5lH-b4Q9vKr_HCTzYDDz2a6TUAH4NEbHt9R0CLx_kwGjMV-1wkxY5GuZIa5-hGEWyD--p6uXNNXcgVqTKi1aCgRoVYfNqH4J5V1kk1EZav7WGnrhnFzxJVFFxQGPrtHJKaHFslQ_kDHA6zpPI2pRBwUsilNnew-OqDYjp9xDUQD_bRg0_qg">
+</div>
+<h3 class="font-headline-md text-[20px] text-on-surface mb-1">Buddha</h3>
+<p class="font-label-md text-label-md text-accent-gold mb-4">120,000,000</p>
+<div class="space-y-2">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Demand</span>
+<span>10/10</span>
+</div>
+<div class="flex gap-1">
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Card 4: Dragon -->
+<div class="group bg-surface-glass backdrop-blur-md rounded-2xl p-6 border border-white/5 hover:border-primary-container/50 transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="px-3 py-1 bg-status-error/10 text-status-error text-[10px] font-bold uppercase rounded-md tracking-wider">Mythical</div>
+<div class="flex items-center gap-1 text-status-error font-label-md">
+<span class="material-symbols-outlined text-sm">trending_down</span> Dropping
+          </div>
+</div>
+<div class="w-full aspect-square mb-6 flex items-center justify-center relative">
+<img class="w-32 h-32 object-contain relative z-10 group-hover:scale-110 transition-transform" data-alt="Icon of the Dragon fruit from Blox Fruits, scales and flame details, red and orange aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2FmwuhoOcc5FFjYhfpfsCsdpUYbvK2SpARf13UzBy2tvz8q9fajGkoEQSTZfnZiw9zIVOyEinvaWaFq-0b7YgZaJT8iE3QpjEMgPptFPZrGAu2RefjAkX4GdadOKvVtYpBDg8PVU_4n1CFzDrci6LriloGzUZ8SXCoV5teKDLeEGRIw2xf2hWcWxpdv7PRhiMaNxPUxqja2Ei3IUvr9UdgYuU5MTgR1Mxbxy-NxUCel1jOYk4s4RAp2YRqL7yxN4i8PdRDvpQgGFG">
+</div>
+<h3 class="font-headline-md text-[20px] text-on-surface mb-1">Dragon</h3>
+<p class="font-label-md text-label-md text-accent-gold mb-4">5,300,000,000</p>
+<div class="space-y-2">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Demand</span>
+<span>10/10</span>
+</div>
+<div class="flex gap-1">
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary-container rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Market Grid -->
+<section class="w-full px-margin-mobile lg:px-margin-desktop py-16 bg-surface-container-lowest/50">
+<div class="mb-12">
+<span class="font-label-md text-label-md text-primary-container tracking-widest uppercase">Premium Trading Desk</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2">Market Data Command</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Top Values -->
+<div class="bg-surface-alt/60 rounded-3xl p-8 border border-white/5">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-accent-gold">rewarded_ads</span>
+<h3 class="font-headline-md text-[20px] text-on-surface">Top 3 Most Valuable</h3>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5">
+<div class="flex items-center gap-4">
+<span class="text-[24px] font-bold text-accent-gold w-8">#1</span>
+<img class="w-12 h-12 object-contain" data-alt="Dragon Fruit icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzXjBXuLoU2pnKqOqq2Uv6ADUX_8xrfrLzdV0Dy2Br5P-zu7pBETp60IRoyGz4u-deU0l05dxs1lTTWWMLn3NOSqmA85_OzlKBvqctjvP2YTawO-mOPN8NarjFUKIFAhA_FV4_hrLQBaZspqAYmXw5w6yVpEBcS-S2CXbeWGWByg9rlWDRdy5U3lUJivxgwswxzAMXJ2SP6ypRWHD5Ia0ANdtaXBgi21dhweFnI1wDUt2wrslyJWO8u8_eIxCUm2m2fwcaSiIdg5d0">
+<span class="font-headline-md text-[18px]">Dragon</span>
+</div>
+<span class="font-label-md text-accent-gold">5.30B</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5">
+<div class="flex items-center gap-4">
+<span class="text-[24px] font-bold text-on-surface-variant/50 w-8">#2</span>
+<img class="w-12 h-12 object-contain" data-alt="Kitsune Fruit icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTtnF4fvR-ZLyf3idZdv2sdSIKDyWg7_IQEI7IMeQ318Uuqtrg7FMvOiFzt4H_RcCKONc1PMMAbrkwP_yfQVLlONaFHnQzFjNBqUn8FMj7uF1uDW9Rk7NEaoeNjgMEGPS0qHRbCGhJ_bjJhQdhkbjg0Wqyd_72_5QF_9Q5uJAYq4EIEtywV0x9L9GODMZQzdk3be1ntdiptX6wx7m1oFVZXChrn4rX0TARu6U1jFvlyC003VBjGHnQn3Vd6mQhqLxD3xHgLXnjETPD">
+<span class="font-headline-md text-[18px]">Kitsune</span>
+</div>
+<span class="font-label-md text-accent-gold">680M</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5">
+<div class="flex items-center gap-4">
+<span class="text-[24px] font-bold text-[#CD7F32] w-8">#3</span>
+<img class="w-12 h-12 object-contain" data-alt="Control Fruit icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq-dsItxNyqcfxFUdYGhCKa7HyROdFe-jCZWN4FpvIWR0NUQ4f3y9szIYOYKYDvJzuvWP8c4gNA1AsYbTNonR84n8oUpLYyMzeZdqENT37WtAi00HJXO7SRsu67LneN-WIlPmdqF5tHi0w8Tg6AfY2JUxY28SX2WZs1o0s2igHAEzbob1DQ3mpGVCIHiaMOZPY-FuUA4b4cWU0Mjmf9Lr-X19CLTs9Yt9r0kIiaeIYkmEcFoEG_tBTzQ7I56XXgANWAHQJNBLPRWFi">
+<span class="font-headline-md text-[18px]">Control</span>
+</div>
+<span class="font-label-md text-accent-gold">170M</span>
+</div>
+</div>
+</div>
+<!-- By Value (8 rows) -->
+<div class="bg-surface-alt/60 rounded-3xl p-8 border border-white/5">
+<h3 class="font-headline-md text-[20px] text-on-surface mb-6 flex justify-between">
+          Sort By Value <span class="material-symbols-outlined text-primary-container">arrow_downward</span>
+</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-on-surface-variant font-label-sm border-b border-white/5">
+<th class="pb-3 px-2">Fruit</th>
+<th class="pb-3 px-2">Value</th>
+<th class="pb-3 px-2 text-right">Trend</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<tr class="group hover:bg-white/5 transition-colors">
+<td class="py-3 px-2 flex items-center gap-3">
+<img class="w-8 h-8" data-alt="Mammoth" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-nE7OxYER6Jw2DRBhsdMRQSUEGhrUBivB139Gi3g03cIAYfh_en10H-6REdx1pfhrtHr5CB6x-4zGcRryklxbSnyMriXGSit0Ew7W91N92p0I0G7d1i15OQ5zGF4bMgBAjKDDV9JzwuIORueuX7DkHesE4flIeAhD4xyp7mRfKIFpKmSJUDeHnlIEFgIpjivtx3AKh8oEi-gIJfLCJSadiYYvqtu5Z9djSVsfBqFHcBJFPw3AoIgKfaoVfPGHHlcFYMKpu38qHEE1">
+<span class="text-on-surface">Mammoth</span>
+</td>
+<td class="py-3 px-2 font-label-md text-accent-gold">80M</td>
+<td class="py-3 px-2 text-right text-status-success">↑</td>
+</tr>
+<tr class="group hover:bg-white/5 transition-colors">
+<td class="py-3 px-2 flex items-center gap-3">
+<img class="w-8 h-8" data-alt="T-Rex" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiLBCCiYCHSGP1BvZiNDv0v2T2SrU2Qknq9tvF61lBz95aSjogzdE9qD_aF2PhzMDkXkOAeLmW-VOoAX72_6nZYEUrfeQl56ugf9QvxMuINKmgoGi5wt9vwmoiRxPD_iWFSHzY90jmS6fmabzmFcyYQh5R4C9lwVzTD9wSQy6WI5q7Zgk9QQDV7oT86U1sXOZOf8Cdj3Yx-SIYJ_lTVdkLGLw-6RloqZz8T-LBTV88FN1KJ69Tq7tLgyDl-HJ03WOem8G3Gr0lTsq-">
+<span class="text-on-surface">T-Rex</span>
+</td>
+<td class="py-3 px-2 font-label-md text-accent-gold">110M</td>
+<td class="py-3 px-2 text-right text-status-success">↑</td>
+</tr>
+<tr class="group hover:bg-white/5 transition-colors">
+<td class="py-3 px-2 flex items-center gap-3">
+<img class="w-8 h-8" data-alt="Dough" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6qsDH66GySbSnYJr9AmpyxPy28R2V7jHvpr8rJVgCJqesHboHkA218LlG6iVA2HnwEktWP0f7wGgdGWIjgUjvhVz7X9cumzf-o19BUxhyZDYLisK3ZI9SMoSfWZtrBXibssLPGhCbA9a2UWzFHp8RZDVrmORw_ayrhphWZzah2ROPk9zQZ5PpOwfv8FtSr0HVXy6ykT16vEFmKhcyXPHjQ9OjdMXXSuKOHuVnMr4YdjJJ9xiA6PDaCIrfbyO48u4et-FTALn2xO1v">
+<span class="text-on-surface">Dough</span>
+</td>
+<td class="py-3 px-2 font-label-md text-accent-gold">140M</td>
+<td class="py-3 px-2 text-right text-on-surface-variant">–</td>
+</tr>
+<!-- Repeat for 8 rows -->
+<tr class="group hover:bg-white/5 transition-colors">
+<td class="py-3 px-2 flex items-center gap-3">
+<img class="w-8 h-8" data-alt="Spirit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFjUdT8obA_Lb7YeSdT-3kSIRc9s8pdm0BJt97yTkP_a8BCoyxQQXEwEhQZTBgUq0UKz6FNTMjshbv4Pfld1kmqmCS0HQHqpswdftRsPGpMCMfzbu7VbtCn5pqemMQ_RGyTVs-yMHGXzVuo4bOrYuNEiTBPhjlzqtlxAzAQD1PQAG9ejT0-SwUNT0bOkbal5V2NbSkELtSkGopk5Q7tLkPBq_kisyNln2xGx5L9EAKfA9ltC-V3gvulq9HMCsQalSwxhmT-dk01IDs">
+<span class="text-on-surface">Spirit</span>
+</td>
+<td class="py-3 px-2 font-label-md text-accent-gold">65M</td>
+<td class="py-3 px-2 text-right text-status-error">↓</td>
+</tr>
+<tr class="group hover:bg-white/5 transition-colors">
+<td class="py-3 px-2 flex items-center gap-3">
+<img class="w-8 h-8" data-alt="Venom" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmzjJ5aP6mYtfhUtT06PKdQCr89P2SJm3_-of_IaRm3eDUl46AqAtQiY41YyQhZ9xnSl3gDUgyJt4_dIgyl_AXFXiuijXyfkRl8DCsX3wqGVWMblxMbXnb2zYBbACoQwx_csUH348hlB--bag3FYnMaanOH15YSIjaPFBPLAGwTKeU0dlq8QzTvcMuI38BrTQCndIEqtpTcQiMRGgQFtYjfJF2REmSvmJIcjDSUlvKcIaSp7ZpeIu9mFFtrg-WHlJts3XyQPEQEQGn">
+<span class="text-on-surface">Venom</span>
+</td>
+<td class="py-3 px-2 font-label-md text-accent-gold">55M</td>
+<td class="py-3 px-2 text-right text-on-surface-variant">–</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Mythical/Legendary Tabs Grid Placeholder (Simplified for UX) -->
+<div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-surface-alt/40 p-6 rounded-2xl">
+<h4 class="font-label-md text-status-error mb-4">Mythical Items</h4>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-on-surface text-[14px]">
+<span>Gravity</span> <span class="text-accent-gold">15M</span>
+</div>
+<div class="flex items-center justify-between text-on-surface text-[14px]">
+<span>Shadow</span> <span class="text-accent-gold">20M</span>
+</div>
+<div class="flex items-center justify-between text-on-surface text-[14px]">
+<span>Portal</span> <span class="text-accent-gold">35M</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-alt/40 p-6 rounded-2xl">
+<h4 class="font-label-md text-secondary-container mb-4">Legendary Items</h4>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-on-surface text-[14px]">
+<span>Quake</span> <span class="text-accent-gold">5M</span>
+</div>
+<div class="flex items-center justify-between text-on-surface text-[14px]">
+<span>Love</span> <span class="text-accent-gold">8M</span>
+</div>
+<div class="flex items-center justify-between text-on-surface text-[14px]">
+<span>Sound</span> <span class="text-accent-gold">12M</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-alt/40 p-6 rounded-2xl">
+<h4 class="font-label-md text-primary-container mb-4">High Demand</h4>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-on-surface text-[14px]">
+<span>Buddha</span> <span class="text-accent-gold">120M</span>
+</div>
+<div class="flex items-center justify-between text-on-surface text-[14px]">
+<span>Blizzard</span> <span class="text-accent-gold">18M</span>
+</div>
+<div class="flex items-center justify-between text-on-surface text-[14px]">
+<span>Rumble</span> <span class="text-accent-gold">25M</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: WFL CTA -->
+<section class="w-full px-margin-mobile lg:px-margin-desktop py-20">
+<div class="relative bg-gradient-to-r from-surface-container-high to-surface-container p-12 lg:p-20 rounded-[40px] overflow-hidden">
+<div class="absolute right-0 top-0 w-1/2 h-full bg-primary-container/5 blur-[100px]"></div>
+<div class="relative z-10 max-w-2xl">
+<span class="inline-block px-4 py-1.5 bg-primary-container text-on-primary-container font-label-md text-label-md rounded-full mb-6">QUICK TRADE CHECK</span>
+<h2 class="font-display-lg text-headline-lg lg:text-[48px] text-on-surface mb-6">WFL Trade Calculator</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 leading-relaxed">
+          Instantly determine if your trade is a Win, Fair, or Loss. Our proprietary algorithm calculates demand weighting alongside raw values.
+        </p>
+<button class="group flex items-center gap-4 px-10 py-5 bg-primary-container text-on-primary-container font-label-md text-label-md rounded-2xl hover:scale-105 transition-all">
+          OPEN CALCULATOR
+          <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="hidden lg:block absolute right-20 top-1/2 -translate-y-1/2 w-80 h-80 opacity-50">
+<!-- Visual representation of balance scale -->
+<div class="relative w-full h-full flex items-center justify-center">
+<div class="w-64 h-2 bg-white/10 rounded-full rotate-12"></div>
+<div class="absolute left-0 w-32 h-32 bg-secondary-container/20 rounded-2xl backdrop-blur-xl border border-white/10 -rotate-6"></div>
+<div class="absolute right-0 w-32 h-32 bg-primary-container/20 rounded-2xl backdrop-blur-xl border border-white/10 rotate-12"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Perm Fruits -->
+<section class="w-full px-margin-mobile lg:px-margin-desktop py-16">
+<div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Permanent Fruits</h2>
+<p class="text-on-surface-variant font-body-md mt-2">The highest tier of trading assets.</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 bg-white/5 rounded-lg border border-white/10"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="p-2 bg-white/5 rounded-lg border border-white/10"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- 8 Cards Loop (Sample 1) -->
+<div class="bg-surface-glass border border-white/5 rounded-2xl p-6 group hover:-translate-y-2 transition-all">
+<div class="flex justify-between items-center mb-6">
+<span class="px-2 py-0.5 bg-accent-gold/10 text-accent-gold text-[10px] font-bold rounded uppercase">Perm</span>
+<span class="text-status-success font-label-sm">High Demand</span>
+</div>
+<img class="w-24 h-24 mx-auto mb-6 group-hover:scale-110 transition-transform" data-alt="Perm Kitsune Fruit icon with brilliant golden outline." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACFoidgLxwP903HUiKbxCbNKkKrf1OdkqGh7Hl6rqiWtlqBi1BaK-tCAsR8OxydrCPV8Eq8ADhnmNqWMwjc3VEUG7PjGS59WiuVi5cD7OfB52BjOHWi3Jul-je5cHeHJOqm78jSc3LLBe_t3JRQUV-Ta6Yv9rUKI5Vbp6vHucKK5ArcAiy5vYsqzMPDX0TBUxYNsdj1yPN9IKXsE17tlh9KdaeAf3fhxOaYuXXiehN924npWkyLE3Sj4Pn9wDoO0USufwQijQJYxlx">
+<h4 class="text-center font-headline-md text-[18px] mb-2">Perm Kitsune</h4>
+<p class="text-center font-label-md text-accent-gold mb-6">Value: 4,000,000,000</p>
+<button class="w-full py-3 bg-white/5 hover:bg-white/10 rounded-xl font-label-sm transition-colors border border-white/5">View Details</button>
+</div>
+<!-- Repeat more cards -->
+<div class="bg-surface-glass border border-white/5 rounded-2xl p-6 group hover:-translate-y-2 transition-all">
+<div class="flex justify-between items-center mb-6">
+<span class="px-2 py-0.5 bg-accent-gold/10 text-accent-gold text-[10px] font-bold rounded uppercase">Perm</span>
+<span class="text-status-success font-label-sm">High Demand</span>
+</div>
+<img class="w-24 h-24 mx-auto mb-6 group-hover:scale-110 transition-transform" data-alt="Perm Dough Fruit icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeXMuvG6rJzPHCkRtV0M8ToQ1LeLMd4e_MLTliqxlbPlj7TeZdDNCh7B1V_ZtmXXZ6Jw8QIH-QlY0VCiww3o9ku5JGvwOsSCQiQUVj7Ds44Nly_pMtqDHLq9Qb-Fk3eFufC9nTmqAOHz1ggXI7KLZDS3EVDqQu_5hu4iOWUDusCnL8IsWBLCTmlyTHYlIJp6GsK0955fx_lqWEi7AjxlJmsD95rlm9jjhRaFxAorPNr6Rse8LQhRZrkok14U_SMgQ-EHhElzOt8JQw">
+<h4 class="text-center font-headline-md text-[18px] mb-2">Perm Dough</h4>
+<p class="text-center font-label-md text-accent-gold mb-6">Value: 2,400,000,000</p>
+<button class="w-full py-3 bg-white/5 hover:bg-white/10 rounded-xl font-label-sm transition-colors border border-white/5">View Details</button>
+</div>
+<div class="bg-surface-glass border border-white/5 rounded-2xl p-6 group hover:-translate-y-2 transition-all">
+<div class="flex justify-between items-center mb-6">
+<span class="px-2 py-0.5 bg-accent-gold/10 text-accent-gold text-[10px] font-bold rounded uppercase">Perm</span>
+<span class="text-on-surface-variant font-label-sm">Medium Demand</span>
+</div>
+<img class="w-24 h-24 mx-auto mb-6 group-hover:scale-110 transition-transform" data-alt="Perm Leopard Fruit icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA63aVz3v9kzxbpOUot6XaYq4ZUD1Etiwhw6xibFtW1AHfsE9xmQGMQD120T0ePtaOvOo8IfPU3mX36zwmL0yDVla0Fj0M0UCpNt_ylGqVFU0YhsdBhW86OSwDo7nPcm78TTjHiYyBK1e5ekAPjRJKCQtCLiokKA8B3qj-UwChjRn4BZgte6dq-pD1xB-h0yRSa6sFpjWe5BRiH2ZlUdOFHyPmhH0kpJTQ2swnaxzBGJIUngrHGz-se4Z35l_egBdS-hEYj5GTuAMzP">
+<h4 class="text-center font-headline-md text-[18px] mb-2">Perm Leopard</h4>
+<p class="text-center font-label-md text-accent-gold mb-6">Value: 3,000,000,000</p>
+<button class="w-full py-3 bg-white/5 hover:bg-white/10 rounded-xl font-label-sm transition-colors border border-white/5">View Details</button>
+</div>
+<div class="bg-surface-glass border border-white/5 rounded-2xl p-6 group hover:-translate-y-2 transition-all">
+<div class="flex justify-between items-center mb-6">
+<span class="px-2 py-0.5 bg-accent-gold/10 text-accent-gold text-[10px] font-bold rounded uppercase">Perm</span>
+<span class="text-status-success font-label-sm">Max Demand</span>
+</div>
+<img class="w-24 h-24 mx-auto mb-6 group-hover:scale-110 transition-transform" data-alt="Perm Buddha Fruit icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDESuwv-3pTLcIdo-jCtyFivgVQcyucf_KQ3s3v4sWBO0g_L6BFhDscOlpWLlMuo-zIEYvDM0l56Mom2-IzKkvaOtPo6CSBdXPyQU2yWFYs4k0TnD6oC9X9COFOMjr9V-WT5j2F39EKmGNNVnbzaXTurq4P4k2OOUShspmMCpY5w3FTTEmDnDkUJhWaeT99DovNJ1pWMepvvK5SSOQEmbaoF-vhugiCPJCRTyZRjg5dGGfadlkBsSenyJaF5xaLebgttPU7PvfVjU2e">
+<h4 class="text-center font-headline-md text-[18px] mb-2">Perm Buddha</h4>
+<p class="text-center font-label-md text-accent-gold mb-6">Value: 1,600,000,000</p>
+<button class="w-full py-3 bg-white/5 hover:bg-white/10 rounded-xl font-label-sm transition-colors border border-white/5">View Details</button>
+</div>
+</div>
+</section>
+<!-- Section 6: Gamepasses -->
+<section class="w-full px-margin-mobile lg:px-margin-desktop py-16 bg-surface-container-low">
+<div class="mb-10 text-center">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Gamepasses &amp; Currency</h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+<div class="bg-surface-glass p-4 rounded-2xl border border-white/5 text-center">
+<img class="w-16 h-16 mx-auto mb-3" data-alt="Dark Blade Gamepass icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzhjRokfDVKaudNz9j4g6REYlFbGBQ5EgfuWclWfAOH06FXq7kURzZsWCgLZHImaARF7MvsgyXKNB2P_tiloNR-D1jlngYaEOFhhYqzDoqbUFLFZ-lydOLLY_2R8o2Y6Cs1jP1MH3vi9jPX6vfqzJKat8bb9aYdOYNah9FDASqwqJo-fYalRtxr39HsL1TCb7V5a6OkM974GTaL8M92BHqowjcYKZ5aBL2zlCGf5s9i2_WF_fUb1ICRA5IxMDxhYxP7WfNZHFnodir">
+<p class="font-label-md text-on-surface">Dark Blade</p>
+<p class="text-accent-gold font-label-sm">1.2B Value</p>
+</div>
+<div class="bg-surface-glass p-4 rounded-2xl border border-white/5 text-center">
+<img class="w-16 h-16 mx-auto mb-3" data-alt="Fruit Notifier Gamepass icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCarzhTBM783y59afWfDolbyFXo9eTu9T5BwQtZLJ01Rwk97FBEoa-I1oNoW9zIgVKk2k47leP8NKv7w-e8mdV3oX89NdsS_aT-J-qZaGFONUzoGzrpX3wDKpFNQmgaEgM1gTZIc1W29wGZ4dDBCZH-DxskDQZYEy6FoWeHZt5-7gokdC3iViqZ7YVwFcajPprwfiqkQaDF4TmZb33jeUxTa4oaWTKMLjQxGmMrrR-lYZ7Oi7F6PchzNBvbjcsXVbT6r_AWEAVcxHGr">
+<p class="font-label-md text-on-surface">Fruit Notifier</p>
+<p class="text-accent-gold font-label-sm">3.5B Value</p>
+</div>
+<div class="bg-surface-glass p-4 rounded-2xl border border-white/5 text-center">
+<img class="w-16 h-16 mx-auto mb-3" data-alt="Fast Boats Gamepass icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMikdiWZza7wyo3ZocSsKSne_u_rPIEV92uO-lnNVntBvnI7E3jxt3p6jQXFnD-5sj9JBF4gIhflZrs6fnXkO6gtZksoJQABI4N4KysZpkFKG2o7H5_c_sbl7h4sNSZinwvYQ-mk8DDcxhQkw1w0YFkvjlySurdPIVGEqLOG67Bny-Eqv5_dOylMsrJOFGW5kAXrZ23bLjkNnP3K69PBFHsI-_I83lGPJsivI_Goo601BpbUAsJAMZdopRv1WdlXyI7fu2JeObzPuy">
+<p class="font-label-md text-on-surface">Fast Boats</p>
+<p class="text-accent-gold font-label-sm">350M Value</p>
+</div>
+<div class="bg-surface-glass p-4 rounded-2xl border border-white/5 text-center">
+<img class="w-16 h-16 mx-auto mb-3" data-alt="2x Mastery Gamepass icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHjbIQCmVr-E8ZpQTT5ENs4NDQBKfqNDPSPl2vahzRgD3WENrSY7ifWWVY5UYtbrKQnGnvJ-Hpn8u6P8eGVjKW62gKxBJHyQWSzUcDhXXo6qxLLQ6SjDTigDrxc7lj5hFMIOS3BrtYOjfvJybTu6kbIy_3PgT-YcLR4yWQlK5EerOpz6ImBrGCYlzC_z2Sg___TFV-KiGjDM9sPnc5MK1iuaqovQLrh3CCMt1vgAhLHo5-ePg2KtN41FUDMBnNs0ArVuXS1LfKmvQl">
+<p class="font-label-md text-on-surface">2x Mastery</p>
+<p class="text-accent-gold font-label-sm">450M Value</p>
+</div>
+<div class="bg-surface-glass p-4 rounded-2xl border border-white/5 text-center">
+<img class="w-16 h-16 mx-auto mb-3" data-alt="2x Money Gamepass icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZqCW5pbVn9ZXG367Nx5E3qwbjYiuDAdNXarfAW-mW7oLu_vS4AtzhqcfLVz6AY4ePNUZAVcJdymCFj--8Cg-NIq-AIQnlE8DuqbL0lj82vnM_3rl_370kpOt_s9IgwLo5bAOtn5NRFLsA5DbfX_WxQNdlpJQndj12zq_JtaR2yRFpff4nL_4B13eISGp3wfxcVYIE5hrBORXqy9B3hpQ69iJq7Fi7QXHi43s25J-ORHTIvTOfi0rfRutHVvB4wG1Aa7TL_vBuViwK">
+<p class="font-label-md text-on-surface">2x Money</p>
+<p class="text-accent-gold font-label-sm">450M Value</p>
+</div>
+</div>
+</section>
+<!-- Section 7: FAQ Accordion -->
+<section class="w-full px-margin-mobile lg:px-margin-desktop py-24">
+<div class="max-w-3xl mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-12 text-center">Frequently Asked</h2>
+<div class="space-y-4">
+<!-- Accordion Item 1 -->
+<div class="group bg-white/5 rounded-2xl overflow-hidden">
+<button class="w-full p-6 flex items-center justify-between text-left" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron').classList.toggle('rotate-180')">
+<span class="font-body-lg text-on-surface">How are the values calculated?</span>
+<span class="material-symbols-outlined chevron transition-transform text-on-surface-variant">expand_more</span>
+</button>
+<div class="px-6 pb-6 text-on-surface-variant font-body-md hidden">
+            Our values are calculated using a blend of real-world trade data collected from our Discord community, in-game market monitoring, and demand analysis from veteran traders.
+          </div>
+</div>
+<!-- Item 2 -->
+<div class="group bg-white/5 rounded-2xl overflow-hidden">
+<button class="w-full p-6 flex items-center justify-between text-left" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron').classList.toggle('rotate-180')">
+<span class="font-body-lg text-on-surface">What does "WFL" mean?</span>
+<span class="material-symbols-outlined chevron transition-transform text-on-surface-variant">expand_more</span>
+</button>
+<div class="px-6 pb-6 text-on-surface-variant font-body-md hidden">
+            WFL stands for Win, Fair, or Loss. It is a standard community term used to evaluate the fairness of a completed trade.
+          </div>
+</div>
+<!-- Item 3 -->
+<div class="group bg-white/5 rounded-2xl overflow-hidden">
+<button class="w-full p-6 flex items-center justify-between text-left" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron').classList.toggle('rotate-180')">
+<span class="font-body-lg text-on-surface">Is this site official?</span>
+<span class="material-symbols-outlined chevron transition-transform text-on-surface-variant">expand_more</span>
+</button>
+<div class="px-6 pb-6 text-on-surface-variant font-body-md hidden">
+            BloxWorth is a fan-made project and is not affiliated with the official Blox Fruits development team or Roblox.
+          </div>
+</div>
+<!-- Repeat for 8 items... -->
+</div>
+</div>
+</section>
+<!-- Section 8: Live Chat -->
+<section class="w-full px-margin-mobile lg:px-margin-desktop pb-24">
+<div class="bg-surface-glass border border-white/5 rounded-[40px] p-8 lg:p-12 overflow-hidden relative">
+<div class="absolute -right-20 bottom-0 w-96 h-96 bg-brand-discord/10 blur-[100px]"></div>
+<div class="flex flex-col lg:flex-row gap-12 items-center">
+<div class="flex-1">
+<div class="flex items-center gap-4 mb-6">
+<div class="flex -space-x-4">
+<div class="w-12 h-12 rounded-full border-2 border-surface bg-surface-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Avatar 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKbT3kPz6hmqHdW7jjZGfvIj9RTaMoix_gX7aC9IlZS2-SnhRO_vrwhwVszM255LAPdwHj73jh0Quu8ugNyQ9pBj-jQptR9Rw9AoRq3CN20qZBGNDCSpM0-1ridDxI0CLjVMuLnxM0KTJAMwLzUzWyJ2pw5i8LXWiGo47q1cfUCNsbX5rnq0pu-7gnpVDk1Y7bJabAs1SlCjsNq3asyAQffFyVKypiNNzi1ilvGotDNGAnfUWfknma03BTE0uWpTKCmRh2LnLRd68i">
+</div>
+<div class="w-12 h-12 rounded-full border-2 border-surface bg-surface-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Avatar 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzsDjWaJhjdnZ0-TVT56e2ihkmgQ_5cQxydW_PLmBcWV1eOa4dMK42FyTmAQu4ZIpiCT3bd12mjJPoXHwg66vpUhlNQCHh0xaKCcu_t5P-5DEHkmpTxzjK46d5Untcg2oZbu6iN9x_AAQnupW-W0ElxLrXaRAycDUU5aUJMPSkqb56hUsf3WGLNEaV3yKhBBA2CmqMj8QA32fxRw614u3OxLVVO0t2s_Dq7vXmI8TZChOch4e-0Kp0ivTNTx_njzkOiivWKPc1uUxB">
+</div>
+<div class="w-12 h-12 rounded-full border-2 border-surface bg-brand-discord flex items-center justify-center font-bold text-[12px]">
+                +4k
+              </div>
+</div>
+<span class="font-label-md text-status-success flex items-center gap-2">
+<span class="w-2 h-2 bg-status-success rounded-full"></span> 4,129 Online Now
+            </span>
+</div>
+<h2 class="font-headline-lg text-[40px] text-on-surface mb-6">Live Trading Chat</h2>
+<p class="font-body-lg text-on-surface-variant mb-8 max-w-lg">
+            Join the world's most active Blox Fruits trading community. Find deals in seconds, verify values, and chat with 200,000+ traders.
+          </p>
+<button class="px-10 py-5 bg-brand-discord text-white font-label-md rounded-2xl flex items-center gap-3 hover:scale-105 transition-all">
+<span class="material-symbols-outlined">hub</span> JOIN DISCORD
+          </button>
+</div>
+<div class="w-full lg:w-[500px] space-y-4 relative">
+<!-- Chat Previews -->
+<div class="p-6 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-xl transform -rotate-2">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-surface-container"></div>
+<div class="flex-1">
+<p class="font-label-md text-on-surface">TradeMaster_99</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Offering</p>
+</div>
+<div class="px-3 py-1 bg-primary-container/20 text-primary-container rounded-lg text-[12px]">Dragon + Dough</div>
+</div>
+<p class="font-body-md text-on-surface-variant text-[14px]">"Looking for Perm Portal, I can add T-Rex if needed!"</p>
+</div>
+<div class="p-6 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-xl transform translate-x-8 rotate-1">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-surface-container"></div>
+<div class="flex-1">
+<p class="font-label-md text-on-surface">BloxKing</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Requesting</p>
+</div>
+<div class="px-3 py-1 bg-secondary-container/20 text-secondary-container rounded-lg text-[12px]">Fruit Notifier</div>
+</div>
+<p class="font-body-md text-on-surface-variant text-[14px]">"Is 2x Dragon and Kitsune worth a Notifier? WFL help!"</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  // Simple interaction for value movement simulation
+  document.addEventListener('DOMContentLoaded', () => {
+    const trendValues = document.querySelectorAll('.text-status-success, .text-status-error');
+    setInterval(() => {
+      trendValues.forEach(el => {
+        el.style.opacity = '0.5';
+        setTimeout(() => el.style.opacity = '1', 200);
+      });
+    }, 5000);
+  });
+</script></main><footer class="w-full bg-surface-container-lowest pt-20 pb-12 border-t border-white/5"><div class="max-w-max-width mx-auto px-margin-mobile lg:px-margin-desktop"><div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12 mb-16"><div class="col-span-2 lg:col-span-2"><div class="flex items-center gap-3 mb-6"><img alt="BloxWorth Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTfEM_nUYUt3GGVe347sw6MUnvaRmhQGixweUiUHpmBjD9IBU7__tvI-7NwCBjAgAPtpFhTqrwnRk6Br6Z78Wyq6nokmBm5k2__im3r1WAmt5FNTc0SFA5bQMc3BceSpIZnk5AdTfpMzTY_CDxcfy-85hw7Q_kvhmpeJQd706Qk2Lc3KvawfUpjLmgnSbUZRhTs4VUcpxaiZgdYJXmIzco9zmtd4w7JuDheXuYG38V9TFyPlIHXipvtxyVze7m8CiC8jgwJCQyGuls"><span class="font-headline-md text-headline-md text-on-surface">Cosmic Values</span></div><p class="text-on-surface-variant font-body-md text-body-md max-w-xs mb-4">The most advanced trading hub and value analysis command center for the gaming community.</p><p class="text-on-surface-variant font-label-sm text-label-sm">© 2024 BloxWorth. All rights reserved.</p></div><div><h4 class="font-headline-md text-[18px] text-on-surface mb-6">Pages</h4><ul class="space-y-4"><li class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container"><a data-path="home" href="#">Home</a></li><li class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container"><a data-path="trade-ads" href="#">Trade</a></li><li class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container"><a data-path="value-list" href="#">Values</a></li><li class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container"><a data-path="donators" href="#">Top Donators</a></li></ul></div><div><h4 class="font-headline-md text-[18px] text-on-surface mb-6">Socials</h4><ul class="space-y-4"><li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant hover:text-brand-discord"><span class="material-symbols-outlined text-[18px]">hub</span>Discord</li><li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant hover:text-primary-container"><span class="material-symbols-outlined text-[18px]">flutter_dash</span>X (Twitter)</li><li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant hover:text-status-error"><span class="material-symbols-outlined text-[18px]">play_circle</span>YouTube</li></ul></div><div><h4 class="font-headline-md text-[18px] text-on-surface mb-6">Support</h4><ul class="space-y-4"><li class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface"><a href="#">Discord Bot</a></li><li class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface"><a href="#">FAQ</a></li><li class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface"><a href="#">Our games</a></li></ul><h4 class="font-headline-md text-[18px] text-on-surface mt-8 mb-6">Legal</h4><ul class="space-y-4"><li class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface"><a href="#">Privacy Policy</a></li><li class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface"><a href="#">Terms of Service</a></li></ul></div></div><div class="pt-8 border-t border-white/5"><p class="text-on-surface-variant/50 font-label-sm text-label-sm text-center">BloxWorth is not affiliated with Roblox Corporation.</p></div></div></footer></body></html>

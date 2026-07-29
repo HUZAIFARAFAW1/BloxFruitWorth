@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"error":"#ffb4ab","inverse-on-surface":"#303034","surface-container-high":"#2a292d","on-surface":"#e5e1e6","surface-variant":"#353438","status-error":"#ff5252","secondary-fixed":"#ffd9e1","tertiary-fixed-dim":"#e8c423","inverse-primary":"#00696f","on-tertiary-container":"#725e00","brand-discord":"#5865F2","surface-container-lowest":"#0e0e11","on-primary-container":"#006a70","on-error":"#690005","on-tertiary-fixed-variant":"#554500","surface-dim":"#131316","on-background":"#e5e1e6","on-tertiary":"#3b2f00","surface-tint":"#00dce6","inverse-surface":"#e5e1e6","on-error-container":"#ffdad6","primary":"#e0fdff","background":"#131316","surface-alt":"#05070d","outline-variant":"#3a494b","on-secondary-container":"#590028","secondary-fixed-dim":"#ffb1c4","on-secondary":"#65002e","primary-fixed":"#6ff6ff","accent-gold":"#ffd700","on-primary-fixed-variant":"#004f53","tertiary":"#fff6e4","status-success":"#00e676","outline":"#849495","brand-roblox":"#00A2FF","on-surface-variant":"#b9cacb","secondary":"#ffb1c4","on-primary":"#00373a","primary-fixed-dim":"#00dce6","surface":"#131316","on-primary-fixed":"#002022","surface-container":"#201f23","error-container":"#93000a","tertiary-container":"#fed83a","on-secondary-fixed":"#3f001a","surface-container-low":"#1b1b1f","primary-container":"#00f2fe","tertiary-fixed":"#ffe173","surface-bright":"#39393c","on-tertiary-fixed":"#221b00","surface-container-highest":"#353438","surface-glass":"#0e121b","on-secondary-fixed-variant":"#8f0044","secondary-container":"#ff4a8d"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"24px","margin-mobile":"16px","margin-desktop":"48px","max-width":"1280px","unit":"4px"},"fontFamily":{"headline-md":["Geist"],"headline-lg":["Geist"],"label-sm":["JetBrains Mono"],"body-md":["Geist"],"headline-lg-mobile":["Geist"],"label-md":["JetBrains Mono"],"display-lg":["Geist"],"body-lg":["Geist"]},"fontSize":{"headline-md":["24px",{"lineHeight":"1.3","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"1.2","fontWeight":"700"}],"label-sm":["12px",{"lineHeight":"1.2","fontWeight":"500"}],"body-md":["16px",{"lineHeight":"1.5","fontWeight":"400"}],"headline-lg-mobile":["24px",{"lineHeight":"1.2","fontWeight":"700"}],"label-md":["14px",{"lineHeight":"1.2","letterSpacing":"0.05em","fontWeight":"500"}],"display-lg":["48px",{"lineHeight":"1.1","letterSpacing":"-0.02em","fontWeight":"800"}],"body-lg":["18px",{"lineHeight":"1.6","fontWeight":"400"}]}}}}</script><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"></head><body class="bg-background font-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-[#08080b]/80 backdrop-blur-xl border-b border-white/5"><div class="h-16 w-full max-w-max-width mx-auto px-margin-mobile lg:px-margin-desktop flex items-center justify-between gap-4"><div class="flex items-center gap-3 shrink-0"><img alt="BloxWorth Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTfEM_nUYUt3GGVe347sw6MUnvaRmhQGixweUiUHpmBjD9IBU7__tvI-7NwCBjAgAPtpFhTqrwnRk6Br6Z78Wyq6nokmBm5k2__im3r1WAmt5FNTc0SFA5bQMc3BceSpIZnk5AdTfpMzTY_CDxcfy-85hw7Q_kvhmpeJQd706Qk2Lc3KvawfUpjLmgnSbUZRhTs4VUcpxaiZgdYJXmIzco9zmtd4w7JuDheXuYG38V9TFyPlIHXipvtxyVze7m8CiC8jgwJCQyGuls"><span class="font-headline-md text-headline-md tracking-tight text-on-surface">BloxWorth</span></div><nav class="hidden lg:flex items-center gap-8 px-6 flex-1 justify-center" data-active-classes="text-primary-container"><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-colors" data-path="trade-ads" href="#">Trade Ads</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-colors" data-path="value-list" href="#">Value List</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-colors" data-path="calculator" href="#">Calculator</a><div class="relative group flex items-center cursor-pointer gap-1"><span class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary-container transition-colors">Community</span><span class="material-symbols-outlined text-sm text-on-surface-variant group-hover:text-primary-container">expand_more</span><div class="absolute top-full left-0 mt-2 w-48 bg-surface-container-highest backdrop-blur-2xl rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all py-2 border border-white/5"><a class="block px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:bg-white/5 hover:text-primary-container" data-path="rate" href="#">Rate</a><a class="block px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:bg-white/5 hover:text-primary-container" data-path="giveaways" href="#">Giveaways</a><a aria-current="page" class="block px-4 py-2 font-label-md hover:bg-white/5 text-primary-container" data-path="donators" href="#">Donators</a></div></div><span class="material-symbols-outlined text-on-surface-variant hover:text-primary-container cursor-pointer transition-colors ml-4">search</span></nav><div class="flex items-center gap-4"><a class="text-on-surface-variant hover:text-brand-discord transition-all hover:scale-110" href="#"><span class="material-symbols-outlined">hub</span></a><button class="px-6 py-2 bg-white/5 hover:bg-white/10 text-on-surface font-label-md text-label-md rounded-lg transition-all border border-white/10">Login</button><button class="lg:hidden text-on-surface"><span class="material-symbols-outlined">menu</span></button></div></div></header><main class="w-full pt-16"><div class="flex flex-col w-full relative">
+<!-- Ambient Background Decor -->
+<div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+<div class="absolute top-1/4 left-1/4 w-[800px] h-[800px] bg-primary-container/5 rounded-full blur-[120px] mix-blend-screen transform -translate-x-1/2 -translate-y-1/2"></div>
+<div class="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-accent-gold/5 rounded-full blur-[100px] mix-blend-screen transform translate-x-1/2 translate-y-1/2"></div>
+<div class="absolute top-1/2 left-1/2 w-full h-full bg-[radial-gradient(ellipse_at_center,rgba(0,220,230,0.03)_0%,transparent_70%)] transform -translate-x-1/2 -translate-y-1/2"></div>
+</div>
+<div class="w-full max-w-max-width mx-auto px-margin-mobile lg:px-margin-desktop py-12 lg:py-20 flex flex-col gap-12">
+<!-- Hero / Header Section -->
+<section class="flex flex-col lg:flex-row gap-8 items-stretch w-full justify-between mt-8 relative">
+<div class="flex flex-col gap-4 max-w-xl z-10">
+<div class="flex items-center gap-2">
+<div class="w-8 h-[2px] bg-accent-gold/50"></div>
+<span class="font-label-md text-label-md text-accent-gold uppercase tracking-wider">Wall of Fame</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface">BloxWorth <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-gold to-tertiary-fixed-dim">Supporters</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md mt-4">
+          Dedicated traders keeping the servers online and the data flowing. We couldn't build this hub without you.
+        </p>
+<div class="mt-8 flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Community Contributions</span>
+<div class="flex items-baseline gap-3">
+<span class="font-display-lg text-[64px] leading-none font-extrabold text-status-success drop-shadow-[0_0_15px_rgba(0,230,118,0.2)]">$4,852</span>
+<span class="font-headline-md text-headline-md text-on-surface-variant">USD</span>
+</div>
+</div>
+</div>
+<!-- CTA Card -->
+<div class="relative w-full lg:w-[480px] shrink-0 z-10 group">
+<!-- Glow effect behind card -->
+<div class="absolute -inset-1 bg-gradient-to-r from-accent-gold/20 to-primary-container/20 rounded-2xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-500"></div>
+<div class="relative h-full bg-surface-container-high/80 backdrop-blur-[20px] rounded-2xl p-8 flex flex-col justify-between overflow-hidden shadow-2xl">
+<!-- Subtle inner border -->
+<div class="absolute inset-0 rounded-2xl border border-white/10 pointer-events-none"></div>
+<!-- Decorative corner accents -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-accent-gold/10 to-transparent rounded-tr-2xl pointer-events-none"></div>
+<div class="flex flex-col gap-4 relative z-10">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Keep us running</h2>
+<span class="material-symbols-outlined text-accent-gold text-[32px] drop-shadow-[0_0_10px_rgba(255,215,0,0.5)]">bolt</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Server costs scale with our community. Every donation directly funds infrastructure upgrades and new feature development.
+            </p>
+</div>
+<div class="flex flex-col gap-3 mt-8 relative z-10">
+<button class="w-full relative overflow-hidden group/btn bg-[#0070ba] hover:bg-[#003087] text-white font-label-md text-label-md rounded-lg py-4 px-6 flex items-center justify-center gap-2 transition-all duration-300 shadow-lg hover:shadow-[0_0_20px_rgba(0,112,186,0.4)]">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+              Donate via PayPal
+              <div class="absolute inset-0 bg-white/20 transform -skew-x-12 -translate-x-full group-hover/btn:animate-[shimmer_1.5s_infinite]"></div>
+</button>
+<button class="w-full relative overflow-hidden group/btn bg-[#ff5e5b] hover:bg-[#e04a48] text-white font-label-md text-label-md rounded-lg py-4 px-6 flex items-center justify-center gap-2 transition-all duration-300 shadow-lg hover:shadow-[0_0_20px_rgba(255,94,91,0.4)]">
+<span class="material-symbols-outlined text-[20px]">local_cafe</span>
+              Support on Ko-fi
+              <div class="absolute inset-0 bg-white/20 transform -skew-x-12 -translate-x-full group-hover/btn:animate-[shimmer_1.5s_infinite]"></div>
+</button>
+<a class="mt-4 text-center font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center gap-1" href="#">
+              Need to claim your donator perks? <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Leaderboard Section -->
+<section class="mt-8 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Top Supporters</h3>
+<div class="flex gap-2">
+<span class="px-3 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant cursor-pointer hover:bg-surface-variant transition-colors">All Time</span>
+<span class="px-3 py-1 rounded-full bg-primary-container/10 border border-primary-container/30 font-label-sm text-label-sm text-primary-container cursor-pointer">This Month</span>
+</div>
+</div>
+<!-- Top 3 Podium (Desktop) -->
+<div class="hidden md:grid grid-cols-3 gap-6 items-end mb-8">
+<!-- Rank 2 -->
+<div class="relative group h-[90%]">
+<div class="absolute -inset-0.5 bg-gradient-to-t from-surface-container to-surface-variant rounded-t-xl opacity-50"></div>
+<div class="relative h-full bg-surface-container-high/60 backdrop-blur-md rounded-t-xl border-t border-x border-white/5 p-6 flex flex-col items-center justify-end gap-4 shadow-xl">
+<div class="w-16 h-16 rounded-full bg-surface-container border-2 border-[#C0C0C0] p-1 shadow-[0_0_15px_rgba(192,192,192,0.3)] relative">
+<img class="w-full h-full rounded-full object-cover" data-alt="A futuristic avatar of a roblox player with glowing cyan glasses and a dark techwear jacket, high quality 3d render, dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnKt1s9sacLB3JDDXp8elfSLVKmLnA2V8c0dzOodjCiBOEidO-v-bVtD3xbFbb91mK5Jv2i11sIicsn6e5bfhQVC4d9g8EPrdfJCcbMCP6XS9ccG0kIdbI-bvxNM13hjcBjjP0giVKbLUZ-nZz-PoncbeDg8OfqZUNjRnnSqaNlbq0GA2LxmkyP6hlmlpDeJJ4BD3vgHc6uaHyoN9XDIKzP5LeBa66zYRkHcUKnwwgQqmCzzyn5JITKAFQZ2Jc5PGerZfHVtOs-kOf">
+<div class="absolute -bottom-2 -right-2 w-8 h-8 bg-surface-container rounded-full flex items-center justify-center border border-[#C0C0C0]">
+<span class="material-symbols-outlined text-[16px] text-[#C0C0C0]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+</div>
+<div class="text-center">
+<div class="font-headline-md text-headline-md text-on-surface">TraderX_99</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">Silver Tier</div>
+</div>
+<div class="font-headline-lg text-headline-lg text-status-success font-bold">$250</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden mt-2">
+<div class="h-full bg-[#C0C0C0] w-[75%] rounded-full shadow-[0_0_10px_#C0C0C0]"></div>
+</div>
+</div>
+</div>
+<!-- Rank 1 -->
+<div class="relative group h-full transform -translate-y-4">
+<div class="absolute -inset-0.5 bg-gradient-to-t from-accent-gold/20 to-accent-gold/40 rounded-t-xl opacity-70 blur-sm group-hover:blur-md transition-all"></div>
+<div class="relative h-full bg-surface-container-highest/80 backdrop-blur-lg rounded-t-xl border-t border-x border-accent-gold/30 p-8 flex flex-col items-center justify-end gap-4 shadow-2xl">
+<div class="absolute top-0 w-1/2 h-1 bg-gradient-to-r from-transparent via-accent-gold to-transparent"></div>
+<div class="w-24 h-24 rounded-full bg-surface-container border-4 border-accent-gold p-1 shadow-[0_0_30px_rgba(255,215,0,0.4)] relative">
+<img class="w-full h-full rounded-full object-cover" data-alt="An imposing, mysterious figure wearing a golden crown and dark robes, highly detailed digital art, glowing golden accents, cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT8_ONAjC7h-9tv6KOD8fofX-_Vi48pkVvs4q3vdb3WZWz5sR3fxgXg46RzoWFblQXAdGt5LaHqbOUAxcgAD9r9Qe9PGGNnqH57pmW7L6rdyeFjMciu17tanGwHHxLI5K2Q3dvxltH2GpIns03b8TH1HlTlfgE3JW3SF4ygn_z1bGReGaCf2lk0FYQOVclFdSEEj3li-R5wW1ogBj67RLQzCGelwG6RqxLrkGNgSzXEhONqfjOmGsTrnF0yH4gO6NWHxuicT2WytTQ">
+<div class="absolute -bottom-3 -right-3 w-10 h-10 bg-surface-container rounded-full flex items-center justify-center border-2 border-accent-gold shadow-lg">
+<span class="material-symbols-outlined text-[24px] text-accent-gold" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+</div>
+<div class="text-center mt-2">
+<div class="font-headline-md text-headline-md text-accent-gold drop-shadow-[0_0_5px_rgba(255,215,0,0.5)]">xX_Mythic_Xx</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">Diamond Tier</div>
+</div>
+<div class="font-display-lg text-[40px] text-status-success font-extrabold drop-shadow-[0_0_15px_rgba(0,230,118,0.3)]">$500</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden mt-4">
+<div class="h-full bg-accent-gold w-full rounded-full shadow-[0_0_10px_#ffd700]"></div>
+</div>
+</div>
+</div>
+<!-- Rank 3 -->
+<div class="relative group h-[80%]">
+<div class="absolute -inset-0.5 bg-gradient-to-t from-surface-container to-surface-variant rounded-t-xl opacity-50"></div>
+<div class="relative h-full bg-surface-container-high/60 backdrop-blur-md rounded-t-xl border-t border-x border-white/5 p-6 flex flex-col items-center justify-end gap-4 shadow-xl">
+<div class="w-16 h-16 rounded-full bg-surface-container border-2 border-[#CD7F32] p-1 shadow-[0_0_15px_rgba(205,127,50,0.3)] relative">
+<img class="w-full h-full rounded-full object-cover" data-alt="A stylized anime portrait of a character with spiky red hair and a playful smirk, cyberpunk aesthetics, neon rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuUA9orj1d0lhF81DnqBdOeSi29HyW7wP3upLu2VF_sopOqShL9j99tpNcRHjMie3-pA99NInPBNoRdBgYSLBbKCmwyUaEdPvFIIX3YCFKIJcW69RX-uWdIFxuV0UUU4-jG7beNlHWClnXztxJhhRXsPZTVqpwqRTlXzIcVfBT9Obt11xq1BtrjG629LcrHib9yli7raHw34tO1bblTEAUXgrjE4GyJYp2moCIRljvcbaKtVF2J1Dd2zPRduWaNp57VZcNlsArev4h">
+<div class="absolute -bottom-2 -right-2 w-8 h-8 bg-surface-container rounded-full flex items-center justify-center border border-[#CD7F32]">
+<span class="material-symbols-outlined text-[16px] text-[#CD7F32]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+</div>
+<div class="text-center">
+<div class="font-headline-md text-[20px] text-on-surface">BloxGod42</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">Bronze Tier</div>
+</div>
+<div class="font-headline-lg text-[28px] text-status-success font-bold">$100</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden mt-2">
+<div class="h-full bg-[#CD7F32] w-[45%] rounded-full shadow-[0_0_10px_#CD7F32]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- List View -->
+<div class="flex flex-col rounded-2xl bg-surface-container-low/50 backdrop-blur-md overflow-hidden border border-white/5 shadow-2xl relative">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+<!-- Headers -->
+<div class="grid grid-cols-12 gap-4 p-4 lg:px-8 border-b border-white/5 text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<div class="col-span-2 lg:col-span-1 text-center">Rank</div>
+<div class="col-span-7 lg:col-span-6">User</div>
+<div class="col-span-3 lg:col-span-5 text-right">Amount</div>
+</div>
+<!-- Rows -->
+<div class="flex flex-col">
+<!-- Row 4 -->
+<div class="grid grid-cols-12 gap-4 p-4 lg:px-8 items-center hover:bg-white/5 transition-colors group cursor-default">
+<div class="col-span-2 lg:col-span-1 text-center font-label-md text-label-md text-on-surface-variant group-hover:text-on-surface">#4</div>
+<div class="col-span-7 lg:col-span-6 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-white/10 shrink-0">
+<img class="w-full h-full object-cover" data-alt="Minimalist abstract avatar, geometric shapes, blue and purple gradient, modern 3d design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKSgNnfWnK7MqD-WsgBbJ6VsjjWhUkyC4eOv8wv2XmhrdgD-TYTjq2AjdOo4t4Mmt0eGO8vXEyJq-W1H-7sn94vNtIlCZ3xcMXeuvDZKPQvT75pwBWlzEL1ir1UElSa2dzVxSEjuQzaXd4mxT6ZidWYSeK-UlEu6Y2aG53fNed3IPew1yEDzRaiHec_JlmEKGbOP4-P03eR8LVO2FhYjnoS8NwaL_fjq_gjb8TV1QE6xP99rPQ16NDKBNY5FWuHISPsMDsIaDdWOmB">
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface truncate">ShadowNinja</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant/70 truncate lg:hidden">Bronze Tier</span>
+</div>
+<div class="hidden lg:flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-highest border border-white/5 ml-auto shrink-0">
+<span class="material-symbols-outlined text-[12px] text-[#CD7F32]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-[10px] text-[#CD7F32]">BRONZE</span>
+</div>
+</div>
+<div class="col-span-3 lg:col-span-5 text-right font-label-md text-[16px] font-bold text-status-success/90">$75.00</div>
+</div>
+<div class="w-full h-[1px] bg-white/5 ml-16 lg:ml-24"></div>
+<!-- Row 5 -->
+<div class="grid grid-cols-12 gap-4 p-4 lg:px-8 items-center hover:bg-white/5 transition-colors group cursor-default">
+<div class="col-span-2 lg:col-span-1 text-center font-label-md text-label-md text-on-surface-variant group-hover:text-on-surface">#5</div>
+<div class="col-span-7 lg:col-span-6 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-white/10 shrink-0">
+<img class="w-full h-full object-cover" data-alt="A cool pixel art character with sunglasses, retro synthwave color palette, dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRdTtTXNiD4Pu488wYVh25WAtLnH2TUMYOgKjmDcBvxzrk0jrNe2mDsmjQOlukIABvUmBE4d20V4SiIBcGJPLY1Q9UMF7OxAwg_qtJhkrVrF7dfC3cWwu0D62T9faM3G9B7prcbEUqdKRDvrr9DjfhFaMM9pkKZEBzzLT02DX4CYJAKXqP3EwLH8uinwLpegSc9FJJWMqAiN24JJ4AAYHPLodzwme7gTsuWIEudnrdx5ErhdPw7HQpoSn8DeQY3__NR0Nk7TVsy-x-">
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface truncate">ValueKing</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant/70 truncate lg:hidden">Supporter</span>
+</div>
+<div class="hidden lg:flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-highest border border-white/5 ml-auto shrink-0">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant">favorite</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">SUPPORTER</span>
+</div>
+</div>
+<div class="col-span-3 lg:col-span-5 text-right font-label-md text-[16px] font-bold text-status-success/80">$50.00</div>
+</div>
+<div class="w-full h-[1px] bg-white/5 ml-16 lg:ml-24"></div>
+<!-- Row 6 -->
+<div class="grid grid-cols-12 gap-4 p-4 lg:px-8 items-center hover:bg-white/5 transition-colors group cursor-default">
+<div class="col-span-2 lg:col-span-1 text-center font-label-md text-label-md text-on-surface-variant group-hover:text-on-surface">#6</div>
+<div class="col-span-7 lg:col-span-6 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-white/10 shrink-0 flex items-center justify-center bg-surface-variant text-on-surface-variant font-label-md">
+                L
+              </div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface truncate">LunarTrader</span>
+</div>
+</div>
+<div class="col-span-3 lg:col-span-5 text-right font-label-md text-[16px] font-bold text-status-success/70">$25.00</div>
+</div>
+<div class="w-full h-[1px] bg-white/5 ml-16 lg:ml-24"></div>
+<!-- Row 7 -->
+<div class="grid grid-cols-12 gap-4 p-4 lg:px-8 items-center hover:bg-white/5 transition-colors group cursor-default">
+<div class="col-span-2 lg:col-span-1 text-center font-label-md text-label-md text-on-surface-variant group-hover:text-on-surface">#7</div>
+<div class="col-span-7 lg:col-span-6 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-white/10 shrink-0 flex items-center justify-center bg-surface-variant text-on-surface-variant font-label-md">
+                A
+              </div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface truncate">Anonymous</span>
+</div>
+</div>
+<div class="col-span-3 lg:col-span-5 text-right font-label-md text-[16px] font-bold text-status-success/60">$10.00</div>
+</div>
+</div>
+<div class="p-4 flex justify-center border-t border-white/5 bg-white/[0.02]">
+<button class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors flex items-center gap-2">
+            Load More Supporters <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+<style>
+  @keyframes shimmer {
+    0% { transform: skewX(-12deg) translateX(-150%); }
+    100% { transform: skewX(-12deg) translateX(250%); }
+  }
+</style></main><footer class="w-full bg-surface-container-lowest pt-20 pb-12 border-t border-white/5"><div class="max-w-max-width mx-auto px-margin-mobile lg:px-margin-desktop"><div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12 mb-16"><div class="col-span-2 lg:col-span-2"><div class="flex items-center gap-3 mb-6"><img alt="BloxWorth Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTfEM_nUYUt3GGVe347sw6MUnvaRmhQGixweUiUHpmBjD9IBU7__tvI-7NwCBjAgAPtpFhTqrwnRk6Br6Z78Wyq6nokmBm5k2__im3r1WAmt5FNTc0SFA5bQMc3BceSpIZnk5AdTfpMzTY_CDxcfy-85hw7Q_kvhmpeJQd706Qk2Lc3KvawfUpjLmgnSbUZRhTs4VUcpxaiZgdYJXmIzco9zmtd4w7JuDheXuYG38V9TFyPlIHXipvtxyVze7m8CiC8jgwJCQyGuls"><span class="font-headline-md text-headline-md text-on-surface">BloxWorth</span></div><p class="text-on-surface-variant font-body-md text-body-md max-w-xs">The most advanced trading hub and value analysis command center for the gaming community.</p></div><div><h4 class="font-headline-md text-[18px] text-on-surface mb-6">Pages</h4><ul class="space-y-4"><li class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container"><a data-path="home" href="#">Home</a></li><li class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container"><a data-path="trade-ads" href="#">Trade</a></li><li class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container"><a data-path="value-list" href="#">Values</a></li><li class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container"><a data-path="donators" href="#">Donators</a></li></ul></div><div><h4 class="font-headline-md text-[18px] text-on-surface mb-6">Socials</h4><ul class="space-y-4"><li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant hover:text-brand-discord"><span class="material-symbols-outlined text-[18px]">hub</span>Discord</li><li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant hover:text-primary-container"><span class="material-symbols-outlined text-[18px]">flutter_dash</span>X (Twitter)</li><li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant hover:text-status-error"><span class="material-symbols-outlined text-[18px]">play_circle</span>YouTube</li></ul></div><div><h4 class="font-headline-md text-[18px] text-on-surface mb-6">Legal</h4><ul class="space-y-4"><li class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface"><a href="#">Privacy Policy</a></li><li class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface"><a href="#">Terms of Service</a></li><li class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface"><a href="#">Support</a></li></ul></div></div><div class="flex flex-col md:flex-row justify-between items-center gap-6 pt-8 border-t border-white/5"><p class="text-on-surface-variant font-label-sm text-label-sm">© 2024 BloxWorth. All rights reserved.</p><div class="flex items-center gap-6"><img alt="Avatar" class="w-8 h-8 rounded-full border border-white/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUzuu-poJNKSLG-PMN8ISznuIyxN1y3JDm5qOO-HJDWhoK_ajoVntpYQgoghCCHPqseyUg4BaQqrGiDCwTVuhhRS67pYgUWmKzwnmeJvYHZ89Hg43xSiXmOq-L9pe_ai6F7YmClaBE7r6RYoVxKAXKeFSpCf5ws1opNE0kJz4LVAVa9_3d8T6DWuJhDyQe4USfr6Me8y0QOi1nftL1YKmVy3bXf2_YPMZKI2RkI68ppXuenepYoKKbJgWQgYubQ3sTuC06_9kvFP7M"></div></div></div></footer></body></html>
