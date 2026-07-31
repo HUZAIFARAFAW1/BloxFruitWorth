@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"error":"#ffb4ab","inverse-on-surface":"#303034","surface-container-high":"#2a292d","on-surface":"#e5e1e6","surface-variant":"#353438","status-error":"#ff5252","secondary-fixed":"#ffd9e1","tertiary-fixed-dim":"#e8c423","inverse-primary":"#00696f","on-tertiary-container":"#725e00","brand-discord":"#5865F2","surface-container-lowest":"#0e0e11","on-primary-container":"#006a70","on-error":"#690005","on-tertiary-fixed-variant":"#554500","surface-dim":"#131316","on-background":"#e5e1e6","on-tertiary":"#3b2f00","surface-tint":"#00dce6","inverse-surface":"#e5e1e6","on-error-container":"#ffdad6","primary":"#e0fdff","background":"#131316","surface-alt":"#05070d","outline-variant":"#3a494b","on-secondary-container":"#590028","secondary-fixed-dim":"#ffb1c4","on-secondary":"#65002e","primary-fixed":"#6ff6ff","accent-gold":"#ffd700","on-primary-fixed-variant":"#004f53","tertiary":"#fff6e4","status-success":"#00e676","outline":"#849495","brand-roblox":"#00A2FF","on-surface-variant":"#b9cacb","secondary":"#ffb1c4","on-primary":"#00373a","primary-fixed-dim":"#00dce6","surface":"#131316","on-primary-fixed":"#002022","surface-container":"#201f23","error-container":"#93000a","tertiary-container":"#fed83a","on-secondary-fixed":"#3f001a","surface-container-low":"#1b1b1f","primary-container":"#00f2fe","tertiary-fixed":"#ffe173","surface-bright":"#39393c","on-tertiary-fixed":"#221b00","surface-container-highest":"#353438","surface-glass":"#0e121b","on-secondary-fixed-variant":"#8f0044","secondary-container":"#ff4a8d"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"24px","margin-mobile":"16px","margin-desktop":"48px","max-width":"1280px","unit":"4px"},"fontFamily":{"headline-md":["Geist"],"headline-lg":["Geist"],"label-sm":["JetBrains Mono"],"body-md":["Geist"],"headline-lg-mobile":["Geist"],"label-md":["JetBrains Mono"],"display-lg":["Geist"],"body-lg":["Geist"]},"fontSize":{"headline-md":["24px",{"lineHeight":"1.3","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"1.2","fontWeight":"700"}],"label-sm":["12px",{"lineHeight":"1.2","fontWeight":"500"}],"body-md":["16px",{"lineHeight":"1.5","fontWeight":"400"}],"headline-lg-mobile":["24px",{"lineHeight":"1.2","fontWeight":"700"}],"label-md":["14px",{"lineHeight":"1.2","letterSpacing":"0.05em","fontWeight":"500"}],"display-lg":["48px",{"lineHeight":"1.1","letterSpacing":"-0.02em","fontWeight":"800"}],"body-lg":["18px",{"lineHeight":"1.6","fontWeight":"400"}]}}}}</script><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"></head><body class="bg-background font-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-[#08080b]/80 backdrop-blur-xl border-b border-white/5"><div class="h-16 w-full max-w-max-width mx-auto px-margin-mobile lg:px-margin-desktop flex items-center justify-between gap-4"><div class="flex items-center gap-3 shrink-0"><img alt="BloxWorth Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTfEM_nUYUt3GGVe347sw6MUnvaRmhQGixweUiUHpmBjD9IBU7__tvI-7NwCBjAgAPtpFhTqrwnRk6Br6Z78Wyq6nokmBm5k2__im3r1WAmt5FNTc0SFA5bQMc3BceSpIZnk5AdTfpMzTY_CDxcfy-85hw7Q_kvhmpeJQd706Qk2Lc3KvawfUpjLmgnSbUZRhTs4VUcpxaiZgdYJXmIzco9zmtd4w7JuDheXuYG38V9TFyPlIHXipvtxyVze7m8CiC8jgwJCQyGuls"><span class="font-headline-md text-headline-md tracking-tight text-on-surface">BloxWorth</span></div><nav class="hidden lg:flex items-center gap-8 px-6 flex-1 justify-center" data-active-classes="text-primary-container"><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-colors" data-path="trade-ads" href="#">Trade Ads</a><a aria-current="page" class="font-label-md transition-colors text-primary-container" data-path="value-list" href="#">Value List</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-colors" data-path="calculator" href="#">Calculator</a><div class="relative group flex items-center cursor-pointer gap-1"><span class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary-container transition-colors">Community</span><span class="material-symbols-outlined text-sm text-on-surface-variant group-hover:text-primary-container">expand_more</span><div class="absolute top-full left-0 mt-2 w-48 bg-surface-container-highest backdrop-blur-2xl rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all py-2 border border-white/5"><a class="block px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:bg-white/5 hover:text-primary-container" data-path="trader-ratings" href="#">Trader Ratings</a><a class="block px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:bg-white/5 hover:text-primary-container" data-path="giveaways" href="#">Giveaways</a><a class="block px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:bg-white/5 hover:text-primary-container" data-path="donators" href="#">Top Donators</a></div></div><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-colors" data-path="all-items" href="#">All Items</a><span class="material-symbols-outlined text-on-surface-variant hover:text-primary-container cursor-pointer transition-colors ml-4">search</span></nav><div class="flex items-center gap-4"><a class="text-on-surface-variant hover:text-brand-discord transition-all hover:scale-110" href="#"><span class="material-symbols-outlined">hub</span></a><button class="px-6 py-2 bg-white/5 hover:bg-white/10 text-on-surface font-label-md text-label-md rounded-lg transition-all border border-white/10">Login</button><button class="lg:hidden text-on-surface"><span class="material-symbols-outlined">menu</span></button></div></div></header><main class="w-full pt-16"><div class="flex flex-col w-full">
+<!-- Content Header & Main Product Section -->
+<section class="relative px-margin-mobile lg:px-margin-desktop py-12 lg:py-20 overflow-hidden">
+<!-- Decorative Background Elements -->
+<div class="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 blur-[120px] rounded-full -z-10 animate-pulse"></div>
+<div class="absolute bottom-0 right-1/4 w-64 h-64 bg-secondary/10 blur-[100px] rounded-full -z-10"></div>
+<div class="max-w-max-width mx-auto">
+<div class="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
+<!-- Left: Image Showcase -->
+<div class="w-full lg:w-[400px] shrink-0 group relative">
+<div class="aspect-square bg-surface-alt rounded-2xl overflow-hidden shadow-2xl relative">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-alt via-transparent to-transparent opacity-60"></div>
+<img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" data-alt="A hyper-realistic, glowing Dragon Fruit with neon purple and electric blue scales. The fruit emits a soft crystalline aura with floating particles in a dark, high-tech laboratory setting. Cinematic lighting, 8k resolution, Unreal Engine 5 render style, vibrant cyan and magenta highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtzpdZgL2ZiC9UDX3U7M5e9-7ucDUFIcBhdIbocY66nf5ntxRcZA2tvKjHaDD_2WTm_AGLSKBgHKoOCOSVtpd497htDasadO3rRnDnk3WidKMLzKnJNtGlhbi25-iuTmZnQLXp-__rzVf3XPiIkVQ00qwODKbtlByphM9FCx5DoJl7uprWJCLa2PQEJEvY9A9MhWhAU-WDnexyn4J1MUUGAJD70QBlRQMB0fpd6ntfCRk8poyiM8Pt5j09vgmp_8F5nfPrAtS2EYgr">
+<!-- Type Badge Overlay -->
+<div class="absolute top-6 left-6 flex flex-col gap-2">
+<span class="bg-surface-glass backdrop-blur-md px-4 py-1.5 rounded-full border border-white/10 font-label-md text-label-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+                Elemental
+              </span>
+</div>
+</div>
+<!-- Quick Stats Under Image -->
+<div class="mt-8 grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl border border-white/5">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-1">Stock Chance</p>
+<p class="font-label-md text-label-md text-on-surface">0.7% (Rare)</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-white/5">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-1">Spawn Chance</p>
+<p class="font-label-md text-label-md text-on-surface">1.1%</p>
+</div>
+</div>
+</div>
+<!-- Right: Detail Information -->
+<div class="flex-1 min-w-0">
+<div class="flex flex-wrap items-center gap-4 mb-6">
+<span class="px-3 py-1 bg-secondary/10 text-secondary font-label-sm text-label-sm rounded uppercase tracking-tighter border border-secondary/20">Mythical Tier</span>
+<span class="px-3 py-1 bg-status-success/10 text-status-success font-label-sm text-label-sm rounded uppercase tracking-tighter border border-status-success/20">Active Meta</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2 tracking-tighter">Dragon Spirit</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-8">
+            The ultimate manifestation of draconic power. Known for its massive area-of-effect destruction and unmatched mobility in high-tier raids.
+          </p>
+<!-- Valuation Bento -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="col-span-1 md:col-span-2 bg-surface-container p-8 rounded-2xl relative overflow-hidden group shadow-xl">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[80px]">payments</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase mb-2">Estimated Market Value</p>
+<div class="flex items-baseline gap-3">
+<h2 class="font-display-lg text-display-lg text-accent-gold">50,000,000</h2>
+<span class="font-label-md text-label-md text-accent-gold/60 uppercase">Credits</span>
+</div>
+<div class="mt-4 flex items-center gap-2 text-status-success">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-md text-label-md">+12.5% this week</span>
+</div>
+</div>
+<div class="bg-surface-container-high p-8 rounded-2xl flex flex-col justify-between border border-white/5 shadow-xl">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase mb-4">Market Demand</p>
+<div class="flex items-center justify-between mb-2">
+<span class="font-headline-md text-headline-md text-on-surface">10/10</span>
+<span class="font-label-sm text-label-sm text-primary uppercase">Extreme</span>
+</div>
+<div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary shadow-[0_0_15px_rgba(0,242,254,0.5)] transition-all duration-1000" style="width: 100%"></div>
+</div>
+</div>
+<button class="mt-6 w-full py-3 bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:bg-primary-container transition-all hover:scale-[1.02] active:scale-[0.98]">
+                Find Trade Ads
+              </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Moveset Section -->
+<section class="px-margin-mobile lg:px-margin-desktop py-16 bg-surface-container-low/50 border-y border-white/5">
+<div class="max-w-max-width mx-auto">
+<div class="flex items-end justify-between mb-12">
+<div>
+<p class="font-label-md text-label-md text-primary uppercase tracking-[0.2em] mb-2">Capabilities</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Moveset Mastery</h3>
+</div>
+<div class="hidden lg:block h-[1px] flex-1 bg-gradient-to-r from-primary/20 to-transparent mx-12 mb-4"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Move Card -->
+<div class="bg-surface-container p-6 rounded-2xl flex gap-6 hover:bg-surface-container-high transition-colors group cursor-default shadow-md">
+<div class="w-16 h-16 shrink-0 bg-surface-alt rounded-xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">file_open</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-headline-md text-[20px] text-on-surface">Heatwave Breath</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-white/5 px-2 py-0.5 rounded uppercase">Key: Z</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Releases a concentrated cone of scorching plasma that incinerates everything in its path, dealing massive burn damage over 5 seconds.</p>
+</div>
+</div>
+<div class="bg-surface-container p-6 rounded-2xl flex gap-6 hover:bg-surface-container-high transition-colors group cursor-default shadow-md">
+<div class="w-16 h-16 shrink-0 bg-surface-alt rounded-xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">arrow_forward_ios</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-headline-md text-[20px] text-on-surface">Dragon's Flight</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-white/5 px-2 py-0.5 rounded uppercase">Key: X</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Propel yourself into the sky with wings of pure energy. Grants 50% increased movement speed while airborne.</p>
+</div>
+</div>
+<div class="bg-surface-container p-6 rounded-2xl flex gap-6 hover:bg-surface-container-high transition-colors group cursor-default shadow-md">
+<div class="w-16 h-16 shrink-0 bg-surface-alt rounded-xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">explosion</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-headline-md text-[20px] text-on-surface">Calamity Crash</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-white/5 px-2 py-0.5 rounded uppercase">Key: C</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Dive from the heavens with terminal velocity. Impact creates a shockwave that stuns all nearby enemies for 2 seconds.</p>
+</div>
+</div>
+<div class="bg-surface-container p-6 rounded-2xl flex gap-6 hover:bg-surface-container-high transition-colors group cursor-default shadow-md">
+<div class="w-16 h-16 shrink-0 bg-surface-alt rounded-xl flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">auto_awesome</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-headline-md text-[20px] text-on-surface">Awakened Roar</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-white/5 px-2 py-0.5 rounded uppercase">Key: V</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">The ultimate technique. Resets all cooldowns and boosts damage output by 40% for the next 15 seconds.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Related Fruits Carousel -->
+<section class="px-margin-mobile lg:px-margin-desktop py-20 overflow-hidden">
+<div class="max-w-max-width mx-auto">
+<div class="flex items-center justify-between mb-10">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Related Fruits</h3>
+<div class="flex gap-4">
+<button class="p-2 rounded-full bg-surface-container hover:bg-surface-container-highest transition-colors border border-white/5 text-on-surface" id="prevBtn">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-2 rounded-full bg-surface-container hover:bg-surface-container-highest transition-colors border border-white/5 text-on-surface" id="nextBtn">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-8 scroll-smooth" id="carouselTrack">
+<!-- Related Item 1 -->
+<div class="min-w-[280px] lg:min-w-[320px] snap-start group cursor-pointer">
+<div class="bg-surface-container rounded-2xl p-5 border border-white/5 hover:border-primary/20 transition-all shadow-lg group-hover:-translate-y-2">
+<div class="aspect-square rounded-xl bg-surface-alt mb-5 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A glowing blue Ice Fruit encased in a geometric frost shard. Crystal formations grow around it. Cool, ethereal lighting with soft snow particles." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8SsKpIf7vCTYh1LFWfJvBz65itr9qtptB7Auhyeucu0gpK2CPMWwX2z0qn82fusczdeHR5qSAzdO3w5pY2_8lNxKCaMTWvVyYyXLmUZtXYHWmg3hZ2KNfXTvFlrLZZRc6yb1a790CqPifG-svRwNb_u2dGCQEVA9WwDh1CjOIwHkOmlKJ306wvsTzJKIKilZc7_Gvu107zr3Ags6SsXBpry6tqDg9wZ75RlTJzLgrleY06o-u8rpucfNHRqqXynm4pAlaKzZsoyiS">
+</div>
+<p class="font-label-sm text-label-sm text-primary uppercase mb-1">Legendary</p>
+<h4 class="font-headline-md text-[20px] text-on-surface mb-4">Frost Sovereign</h4>
+<div class="flex items-center justify-between pt-4 border-t border-white/5">
+<span class="font-label-md text-label-md text-on-surface-variant">Value:</span>
+<span class="font-label-md text-label-md text-accent-gold">12,500,000</span>
+</div>
+</div>
+</div>
+<!-- Related Item 2 -->
+<div class="min-w-[280px] lg:min-w-[320px] snap-start group cursor-pointer">
+<div class="bg-surface-container rounded-2xl p-5 border border-white/5 hover:border-primary/20 transition-all shadow-lg group-hover:-translate-y-2">
+<div class="aspect-square rounded-xl bg-surface-alt mb-5 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A dark purple and black Shadow Fruit surrounded by swirling dark smoke and void-like tendrils. High contrast, ominous purple highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYDTf3i8_a3cq6tH4cIqXxzi1uHAQW4Z8ngXhz3NHLVJ7NF6dagemY1EtZoFy7k5XLkYe0RaSnRCx_0GoTGVOal9i64vhMx7O85DdNlHS5W5h-pyZct-nTZ2m3NdddYdlpP0lM0XrCHr3F6Bk6NkRELkiW_usKM9zFXuPoFRLV982nvH6pQB9LfriukOFOaWREgr9U4XyqArpUqhjZKJN0VvdEG8KVE2S_oejfEIzrojj6DBOlQzTl1ykk9VpjK4kxpUb5mj3VQl2b">
+</div>
+<p class="font-label-sm text-label-sm text-secondary uppercase mb-1">Mythical</p>
+<h4 class="font-headline-md text-[20px] text-on-surface mb-4">Shadow Reaper</h4>
+<div class="flex items-center justify-between pt-4 border-t border-white/5">
+<span class="font-label-md text-label-md text-on-surface-variant">Value:</span>
+<span class="font-label-md text-label-md text-accent-gold">42,000,000</span>
+</div>
+</div>
+</div>
+<!-- Related Item 3 -->
+<div class="min-w-[280px] lg:min-w-[320px] snap-start group cursor-pointer">
+<div class="bg-surface-container rounded-2xl p-5 border border-white/5 hover:border-primary/20 transition-all shadow-lg group-hover:-translate-y-2">
+<div class="aspect-square rounded-xl bg-surface-alt mb-5 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A bright golden Phoenix Fruit glowing with intense sunlight. Solar flares and fire particles emerge from the fruit. Warm, divine lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyAyciwRs_oHRq90XDSoApTKMqg-VdguQWcaOsm3vw_ILRb-GuPGHjsKHhZWQ9CqilMNx99hZfggEpoO02P7p0zAybeTDqzpv2OetZxc0ehU1bQAJ5xxO0fW7UPnHOQv0JKKhwfsYMzN07mATZe6r6MwkwnhSol2Vf3GRiYAFJczRw3I9nMgK9WdP3Lzb5aRJW8hzHSfeUqqQ9f3G6731RbviWFEfDfWNJZ_roGfEccjCnyBt7U9ot51NbLc-13aQ6X3AM0bCklDLk">
+</div>
+<p class="font-label-sm text-label-sm text-primary uppercase mb-1">Mythical</p>
+<h4 class="font-headline-md text-[20px] text-on-surface mb-4">Solar Phoenix</h4>
+<div class="flex items-center justify-between pt-4 border-t border-white/5">
+<span class="font-label-md text-label-md text-on-surface-variant">Value:</span>
+<span class="font-label-md text-label-md text-accent-gold">38,900,000</span>
+</div>
+</div>
+</div>
+<!-- Related Item 4 -->
+<div class="min-w-[280px] lg:min-w-[320px] snap-start group cursor-pointer">
+<div class="bg-surface-container rounded-2xl p-5 border border-white/5 hover:border-primary/20 transition-all shadow-lg group-hover:-translate-y-2">
+<div class="aspect-square rounded-xl bg-surface-alt mb-5 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A vibrant green Leopard Fruit with glowing spots and cat-like features. Jungle background, organic aesthetic with neon green accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCJIhftux1PC2qbJ-qk_EhFKsx0UJOkThbSVvUZsWASOCsDfTjz6mtVShIpTe_UGy5GrxLtjS1ZgF1jWUqLuLEghE3vZNwnBTePX9Kk7XEhgTEjm675aCRkK3OrrfwJZEQg3e6U--aSfOjTZn_ErH7zroWkEBEcxTqIFa9dE6eOh8er9_AnsxHStEFAbr5j0AmcLWTPztuG-fRfnI63nF65GRV35U4NfzSZAFuscK57B05PmwJ_xWjLYlOcTItk2SOMqz2NOeuQt2Y">
+</div>
+<p class="font-label-sm text-label-sm text-primary uppercase mb-1">Legendary</p>
+<h4 class="font-headline-md text-[20px] text-on-surface mb-4">Jungle Leopard</h4>
+<div class="flex items-center justify-between pt-4 border-t border-white/5">
+<span class="font-label-md text-label-md text-on-surface-variant">Value:</span>
+<span class="font-label-md text-label-md text-accent-gold">15,200,000</span>
+</div>
+</div>
+</div>
+<!-- Related Item 5 -->
+<div class="min-w-[280px] lg:min-w-[320px] snap-start group cursor-pointer">
+<div class="bg-surface-container rounded-2xl p-5 border border-white/5 hover:border-primary/20 transition-all shadow-lg group-hover:-translate-y-2">
+<div class="aspect-square rounded-xl bg-surface-alt mb-5 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A gravity fruit with swirling violet energy rings and crushed rock debris floating around it. High tech space aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhmu22YQx4YnZEerLi9CbALkTwYOgwfTvFHEJc2ohOErXcKeqV768UmKnftl169Nv5V514hQRn3VpefFkFlZl_W68PfYEpt6FeUIYquembgYVVw8vGBYOGNftqlVU9_zECpnbcbh6B5_oATjqwrDmR6PiHma1iFXWkLylDMg1rn598xO63PKbnXPG7DkVOR3D4IM9KASoX0R0jVhfbBiUcV_t8jjghfekWibd4mMzE-T9CIHC2G1wUQFIxTNfjRVFqcteL6h0vIKfQ">
+</div>
+<p class="font-label-sm text-label-sm text-secondary uppercase mb-1">Mythical</p>
+<h4 class="font-headline-md text-[20px] text-on-surface mb-4">Gravity Core</h4>
+<div class="flex items-center justify-between pt-4 border-t border-white/5">
+<span class="font-label-md text-label-md text-on-surface-variant">Value:</span>
+<span class="font-label-md text-label-md text-accent-gold">22,000,000</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<script>
+    const carousel = document.getElementById('carouselTrack');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+
+    if (nextBtn && prevBtn && carousel) {
+      nextBtn.addEventListener('click', () => {
+        carousel.scrollBy({ left: 344, behavior: 'smooth' });
+      });
+      prevBtn.addEventListener('click', () => {
+        carousel.scrollBy({ left: -344, behavior: 'smooth' });
+      });
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</div></main><footer class="w-full bg-surface-container-lowest pt-20 pb-12 border-t border-white/5"><div class="max-w-max-width mx-auto px-margin-mobile lg:px-margin-desktop"><div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12 mb-16"><div class="col-span-2 lg:col-span-2"><div class="flex items-center gap-3 mb-6"><img alt="BloxWorth Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTfEM_nUYUt3GGVe347sw6MUnvaRmhQGixweUiUHpmBjD9IBU7__tvI-7NwCBjAgAPtpFhTqrwnRk6Br6Z78Wyq6nokmBm5k2__im3r1WAmt5FNTc0SFA5bQMc3BceSpIZnk5AdTfpMzTY_CDxcfy-85hw7Q_kvhmpeJQd706Qk2Lc3KvawfUpjLmgnSbUZRhTs4VUcpxaiZgdYJXmIzco9zmtd4w7JuDheXuYG38V9TFyPlIHXipvtxyVze7m8CiC8jgwJCQyGuls"><span class="font-headline-md text-headline-md text-on-surface">Cosmic Values</span></div><p class="text-on-surface-variant font-body-md text-body-md max-w-xs mb-4">The most advanced trading hub and value analysis command center for the gaming community.</p><p class="text-on-surface-variant font-label-sm text-label-sm">© 2024 BloxWorth. All rights reserved.</p></div><div><h4 class="font-headline-md text-[18px] text-on-surface mb-6">Pages</h4><ul class="space-y-4"><li class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container"><a data-path="home" href="#">Home</a></li><li class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container"><a data-path="trade-ads" href="#">Trade</a></li><li class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container"><a data-path="value-list" href="#">Values</a></li><li class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container"><a data-path="donators" href="#">Top Donators</a></li></ul></div><div><h4 class="font-headline-md text-[18px] text-on-surface mb-6">Socials</h4><ul class="space-y-4"><li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant hover:text-brand-discord"><span class="material-symbols-outlined text-[18px]">hub</span>Discord</li><li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant hover:text-primary-container"><span class="material-symbols-outlined text-[18px]">flutter_dash</span>X (Twitter)</li><li class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant hover:text-status-error"><span class="material-symbols-outlined text-[18px]">play_circle</span>YouTube</li></ul></div><div><h4 class="font-headline-md text-[18px] text-on-surface mb-6">Support</h4><ul class="space-y-4"><li class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface"><a href="#">Discord Bot</a></li><li class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface"><a href="#">FAQ</a></li><li class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface"><a href="#">Our games</a></li></ul><h4 class="font-headline-md text-[18px] text-on-surface mt-8 mb-6">Legal</h4><ul class="space-y-4"><li class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface"><a href="#">Privacy Policy</a></li><li class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface"><a href="#">Terms of Service</a></li></ul></div></div><div class="pt-8 border-t border-white/5"><p class="text-on-surface-variant/50 font-label-sm text-label-sm text-center">BloxWorth is not affiliated with Roblox Corporation.</p></div></div></footer></body></html>
