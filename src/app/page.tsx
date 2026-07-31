@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background text-on-surface overflow-x-hidden">
+    <main className="min-h-screen bg-background text-on-surface overflow-x-hidden heavenly-bg">
       <Navbar />
       <Hero />
       <TrendingSection />

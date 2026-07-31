@@ -1,6 +1,7 @@
 import { fruits, rarityStyles } from "@/data/fruits";
 import { formatValue } from "@/lib/format";
 import FruitImage from "@/components/FruitImage";
+import SectionHeader from "@/components/SectionHeader";
 
 export default function MarketGrid() {
   const sortedByValue = [...fruits].sort((a, b) => b.tradingValue - a.tradingValue);
@@ -11,28 +12,25 @@ export default function MarketGrid() {
   const tableRows = sortedByValue.slice(0, 8);
 
   const getRankColor = (index: number) => {
-    if (index === 0) return "text-accent-gold";
-    if (index === 1) return "text-on-surface-variant/50";
+    if (index === 0) return "text-accent-gold drop-shadow-[0_0_10px_rgba(255,215,0,0.6)]";
+    if (index === 1) return "text-on-surface-variant/60";
     return "text-[#CD7F32]";
   };
 
   return (
     <section className="w-full px-6 lg:px-8 py-12 sm:py-16 bg-surface-container-lowest/50">
-      <div className="mb-8 sm:mb-12">
-        <span className="font-label-md text-label-md text-primary-container tracking-widest uppercase">Premium Trading Desk</span>
-        <h2 className="font-headline-lg text-headline-lg text-on-surface mt-2">Market Data Command</h2>
-      </div>
+      <SectionHeader kicker="Premium Trading Desk" title="Market Data Command" action="View Full Value List" actionHref="/values" />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8">
-        <div className="bg-surface-alt/60 rounded-3xl p-5 sm:p-8 border border-white/5">
+        <div className="divine-ring bg-surface-alt/60 rounded-3xl p-5 sm:p-8 border border-white/5">
           <div className="flex items-center gap-3 mb-8">
-            <span className="material-symbols-outlined text-accent-gold">rewarded_ads</span>
+            <span className="material-symbols-outlined text-accent-gold drop-shadow-[0_0_12px_rgba(255,215,0,0.5)]">rewarded_ads</span>
             <h3 className="font-headline-md text-[20px] text-on-surface">Top 3 Most Valuable</h3>
           </div>
           <div className="space-y-3 sm:space-y-4">
             {top3.map((fruit, i) => {
               const theme = rarityStyles[fruit.rarity];
               return (
-                <div key={fruit.slug} className="flex items-center justify-between gap-3 p-3.5 sm:p-4 bg-white/5 rounded-2xl border border-white/5">
+                <div key={fruit.slug} className="flex items-center justify-between gap-3 p-3.5 sm:p-4 bg-white/5 rounded-2xl border border-white/5 hover:border-primary-container/40 hover:bg-white/[0.07] hover:shadow-[0_0_28px_rgba(0,242,254,0.12)] transition-all duration-300">
                   <div className="flex items-center gap-3 sm:gap-4 min-w-0">
                     <span className={`text-[24px] font-bold w-8 shrink-0 ${getRankColor(i)}`}>#{i + 1}</span>
                     <FruitImage fruit={fruit} className="w-10 h-10 sm:w-12 sm:h-12 object-contain shrink-0" />
@@ -47,9 +45,9 @@ export default function MarketGrid() {
             })}
           </div>
         </div>
-        <div className="bg-surface-alt/60 rounded-3xl p-5 sm:p-8 border border-white/5">
+        <div className="divine-ring bg-surface-alt/60 rounded-3xl p-5 sm:p-8 border border-white/5">
           <h3 className="font-headline-md text-[20px] text-on-surface mb-6 flex justify-between items-center gap-3">
-            Sort By Value <span className="material-symbols-outlined text-primary-container">arrow_downward</span>
+            Sort By Value <span className="material-symbols-outlined text-primary-container drop-shadow-[0_0_10px_rgba(0,242,254,0.6)]">arrow_downward</span>
           </h3>
           <div className="overflow-x-auto">
             <table className="w-full text-left min-w-[320px]">
@@ -80,9 +78,11 @@ export default function MarketGrid() {
           </div>
         </div>
         <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
-          <div className="bg-surface-alt/40 p-5 sm:p-6 rounded-2xl border border-white/5">
+          <div className="glow-stat-card p-5 sm:p-6 rounded-2xl">
+            <span className="corner-line topl"></span>
+            <span className="corner-line leftl"></span>
             <h4 className="font-label-md text-status-error mb-4">Mythical Items</h4>
-            <div className="space-y-3">
+            <div className="space-y-3 relative">
               {mythicalByValue.map((fruit) => (
                 <div key={fruit.slug} className="flex items-center justify-between text-on-surface text-[14px]">
                   <span>{fruit.name}</span> <span className="text-accent-gold">{formatValue(fruit.tradingValue)}</span>
@@ -90,9 +90,11 @@ export default function MarketGrid() {
               ))}
             </div>
           </div>
-          <div className="bg-surface-alt/40 p-5 sm:p-6 rounded-2xl border border-white/5">
+          <div className="glow-stat-card p-5 sm:p-6 rounded-2xl">
+            <span className="corner-line topl"></span>
+            <span className="corner-line leftl"></span>
             <h4 className="font-label-md text-secondary-container mb-4">Legendary Items</h4>
-            <div className="space-y-3">
+            <div className="space-y-3 relative">
               {legendaryByValue.map((fruit) => (
                 <div key={fruit.slug} className="flex items-center justify-between text-on-surface text-[14px]">
                   <span>{fruit.name}</span> <span className="text-accent-gold">{formatValue(fruit.tradingValue)}</span>
@@ -100,9 +102,11 @@ export default function MarketGrid() {
               ))}
             </div>
           </div>
-          <div className="bg-surface-alt/40 p-5 sm:p-6 rounded-2xl border border-white/5">
+          <div className="glow-stat-card p-5 sm:p-6 rounded-2xl">
+            <span className="corner-line topl"></span>
+            <span className="corner-line leftl"></span>
             <h4 className="font-label-md text-primary-container mb-4">High Demand</h4>
-            <div className="space-y-3">
+            <div className="space-y-3 relative">
               {highDemand.map((fruit) => (
                 <div key={fruit.slug} className="flex items-center justify-between text-on-surface text-[14px]">
                   <span>{fruit.name}</span> <span className="text-accent-gold">{formatValue(fruit.tradingValue)}</span>

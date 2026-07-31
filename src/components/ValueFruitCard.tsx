@@ -21,18 +21,19 @@ export default function ValueFruitCard({ fruit }: ValueFruitCardProps) {
   return (
     <Link
       href={`/fruits/${fruit.slug}`}
-      className="group relative bg-surface-container-low rounded-2xl p-2.5 sm:p-5 hover:bg-surface-container transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(0,242,254,0.1)] cursor-pointer block"
+      className="group relative divine-ring bg-surface-glass backdrop-blur-md rounded-2xl p-2.5 sm:p-5 hover:bg-surface-container transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(0,242,254,0.18)] cursor-pointer block"
     >
       <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-10">
-        <span className={`material-symbols-outlined text-[18px] sm:text-[20px] ${trend.color}`}>{trend.icon}</span>
+        <span className={`material-symbols-outlined text-[18px] sm:text-[20px] ${trend.color} drop-shadow-[0_0_8px_rgba(0,242,254,0.4)]`}>{trend.icon}</span>
       </div>
 
       <div className="relative h-24 sm:aspect-square rounded-lg sm:rounded-xl bg-surface-alt mb-2 sm:mb-6 flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-t from-surface-alt via-transparent to-transparent opacity-60" />
+        <div className="absolute inset-6 rounded-full bg-primary-container/10 blur-2xl opacity-0 group-hover:opacity-100 group-hover:animate-halo-pulse transition-opacity" />
         <img
           src={fruit.image}
           alt={fruit.name}
-          className="w-20 h-20 sm:w-32 sm:h-32 object-contain group-hover:scale-110 transition-transform duration-500"
+          className="w-20 h-20 sm:w-32 sm:h-32 object-contain group-hover:scale-110 group-hover:drop-shadow-[0_0_25px_rgba(0,242,254,0.4)] transition-transform duration-500"
         />
         <div className="absolute bottom-1.5 left-1.5 sm:bottom-2 sm:left-2 flex items-center gap-1">
           <div className="px-1.5 py-0.5 sm:px-2 rounded bg-background/80 backdrop-blur text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-on-surface">

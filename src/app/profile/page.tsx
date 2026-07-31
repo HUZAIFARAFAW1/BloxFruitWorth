@@ -83,7 +83,7 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-background flex flex-col">
+      <main className="min-h-screen bg-background flex flex-col heavenly-bg">
         <Navbar />
         <div className="flex-1 flex items-center justify-center">
           <div className="flex flex-col items-center gap-3">
@@ -98,13 +98,13 @@ export default function ProfilePage() {
 
   if (!isAuthenticated || !user) {
     return (
-      <main className="min-h-screen bg-background flex flex-col">
+      <main className="min-h-screen bg-background flex flex-col heavenly-bg">
         <Navbar />
         <div className="flex-1 flex flex-col items-center justify-center gap-4 px-6">
           <span className="material-symbols-outlined text-6xl text-on-surface-variant opacity-40">person_off</span>
-          <h1 className="text-2xl font-bold text-on-surface">Not Signed In</h1>
+          <h1 className="text-2xl font-bold text-on-surface text-glow">Not Signed In</h1>
           <p className="text-on-surface-variant text-sm">Sign in to view your profile.</p>
-          <Link href="/login" className="px-6 py-2.5 rounded-lg bg-primary-container/10 text-primary-container hover:bg-primary-container/20 text-sm font-medium transition-all">Sign In</Link>
+          <Link href="/login" className="btn-shine relative overflow-hidden px-6 py-2.5 rounded-lg bg-gradient-to-r from-primary-container via-primary to-accent-gold text-background text-sm font-semibold shadow-[0_0_20px_rgba(0,242,254,0.25)] hover:shadow-[0_0_30px_rgba(0,242,254,0.4)] transition-all">Sign In</Link>
         </div>
         <Footer />
       </main>
@@ -112,15 +112,16 @@ export default function ProfilePage() {
   }
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background heavenly-bg">
       <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 blur-[100px] rounded-full" />
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-accent-gold/5 blur-[80px] rounded-full" />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 blur-[100px] rounded-full animate-halo-pulse" />
+        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-accent-gold/5 blur-[80px] rounded-full animate-halo-pulse" style={{ animationDelay: "-2.5s" }} />
       </div>
       <Navbar />
       <div className="max-w-4xl mx-auto px-6 py-12 relative z-10">
-        <div className="bg-surface-container/60 backdrop-blur-xl rounded-2xl p-8 border border-white/5 mb-8">
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+        <div className="divine-ring bg-surface-container/60 backdrop-blur-xl rounded-2xl p-8 border border-white/5 mb-8 relative overflow-hidden">
+          <div className="absolute -top-20 -right-20 w-52 h-52 bg-primary-container/10 blur-[80px] rounded-full animate-halo-pulse pointer-events-none" />
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 relative">
             <div className="relative">
               {user.avatarUrl ? (
                 <img
@@ -172,30 +173,39 @@ export default function ProfilePage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
-          <div className="bg-surface-container/60 backdrop-blur-xl rounded-2xl p-6 border border-white/5 text-center">
-            <p className="text-3xl font-bold text-primary-container">{userAds.length}</p>
+          <div className="glow-stat-card rounded-2xl p-6 text-center">
+            <span className="corner-line topl"></span>
+            <span className="corner-line leftl"></span>
+            <span className="shine-ray"></span>
+            <p className="text-3xl font-bold text-primary-container text-glow-cyan">{userAds.length}</p>
             <p className="text-sm text-on-surface-variant mt-1">Trade Ads</p>
           </div>
-          <div className="bg-surface-container/60 backdrop-blur-xl rounded-2xl p-6 border border-white/5 text-center">
-            <p className="text-3xl font-bold" style={{ color: avgRating > 0 ? SCORE_COLORS[Math.round(avgRating) - 1] : 'inherit' }}>
+          <div className="glow-stat-card rounded-2xl p-6 text-center">
+            <span className="corner-line topl"></span>
+            <span className="corner-line leftl"></span>
+            <span className="shine-ray"></span>
+            <p className="text-3xl font-bold" style={{ color: avgRating > 0 ? SCORE_COLORS[Math.round(avgRating) - 1] : 'inherit', textShadow: avgRating > 0 ? `0 0 18px ${SCORE_COLORS[Math.round(avgRating) - 1]}66` : undefined }}>
               {avgRating > 0 ? avgRating.toFixed(1) : "—"}
             </p>
             <p className="text-sm text-on-surface-variant mt-1">Avg Rating</p>
           </div>
-          <div className="bg-surface-container/60 backdrop-blur-xl rounded-2xl p-6 border border-white/5 text-center">
-            <p className="text-3xl font-bold text-primary-container">{userRatings.length}</p>
+          <div className="glow-stat-card rounded-2xl p-6 text-center">
+            <span className="corner-line topl"></span>
+            <span className="corner-line leftl"></span>
+            <span className="shine-ray"></span>
+            <p className="text-3xl font-bold text-primary-container text-glow-cyan">{userRatings.length}</p>
             <p className="text-sm text-on-surface-variant mt-1">Reviews Given</p>
           </div>
         </div>
 
         <div className="flex gap-2 mb-6 flex-wrap">
-          <button onClick={() => setTab("ads")} className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all cursor-pointer ${tab === "ads" ? "bg-primary-container/20 text-primary-container border border-primary-container/30" : "bg-surface-container-low border border-white/5 text-on-surface-variant hover:text-on-surface"}`}>
+          <button onClick={() => setTab("ads")} className={`btn-shine relative overflow-hidden px-5 py-2.5 rounded-lg text-sm font-medium transition-all cursor-pointer ${tab === "ads" ? "bg-gradient-to-r from-primary-container/30 via-primary/20 to-accent-gold/20 text-primary-container border border-primary-container/40 shadow-[0_0_20px_rgba(0,242,254,0.15)]" : "bg-surface-container-low border border-white/5 text-on-surface-variant hover:text-on-surface"}`}>
             My Trade Ads ({userAds.length})
           </button>
-          <button onClick={() => setTab("ratings")} className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all cursor-pointer ${tab === "ratings" ? "bg-primary-container/20 text-primary-container border border-primary-container/30" : "bg-surface-container-low border border-white/5 text-on-surface-variant hover:text-on-surface"}`}>
+          <button onClick={() => setTab("ratings")} className={`btn-shine relative overflow-hidden px-5 py-2.5 rounded-lg text-sm font-medium transition-all cursor-pointer ${tab === "ratings" ? "bg-gradient-to-r from-primary-container/30 via-primary/20 to-accent-gold/20 text-primary-container border border-primary-container/40 shadow-[0_0_20px_rgba(0,242,254,0.15)]" : "bg-surface-container-low border border-white/5 text-on-surface-variant hover:text-on-surface"}`}>
             My Reviews ({userRatings.length})
           </button>
-          <button onClick={() => setTab("inventory")} className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all cursor-pointer ${tab === "inventory" ? "bg-primary-container/20 text-primary-container border border-primary-container/30" : "bg-surface-container-low border border-white/5 text-on-surface-variant hover:text-on-surface"}`}>
+          <button onClick={() => setTab("inventory")} className={`btn-shine relative overflow-hidden px-5 py-2.5 rounded-lg text-sm font-medium transition-all cursor-pointer ${tab === "inventory" ? "bg-gradient-to-r from-primary-container/30 via-primary/20 to-accent-gold/20 text-primary-container border border-primary-container/40 shadow-[0_0_20px_rgba(0,242,254,0.15)]" : "bg-surface-container-low border border-white/5 text-on-surface-variant hover:text-on-surface"}`}>
             My Inventory
           </button>
         </div>
@@ -214,7 +224,7 @@ export default function ProfilePage() {
           ) : (
             <div className="space-y-3">
               {userAds.map(ad => (
-                <div key={ad.id} className="bg-surface-container-low/40 backdrop-blur-sm rounded-xl p-5 border border-white/5 flex items-center justify-between">
+                <div key={ad.id} className="divine-ring bg-surface-container-low/40 backdrop-blur-sm rounded-xl p-5 border border-white/5 flex items-center justify-between transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,242,254,0.08)]">
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-on-surface truncate">{ad.offering} ↔ {ad.requesting}</p>
                     <div className="flex items-center gap-2 mt-1">
@@ -239,7 +249,7 @@ export default function ProfilePage() {
           ) : (
             <div className="space-y-3">
               {userRatings.map(r => (
-                <div key={r.id} className="bg-surface-container-low/40 backdrop-blur-sm rounded-xl p-5 border border-white/5">
+                <div key={r.id} className="divine-ring bg-surface-container-low/40 backdrop-blur-sm rounded-xl p-5 border border-white/5 transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,242,254,0.08)]">
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
                       <span className="text-lg">{EMOJIS[r.score - 1]}</span>

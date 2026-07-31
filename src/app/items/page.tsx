@@ -127,24 +127,25 @@ export default function ItemsPage() {
   }, [query, activeTab, sort]);
 
   return (
-    <main className="min-h-screen bg-background text-on-surface">
+    <main className="min-h-screen bg-background text-on-surface heavenly-bg overflow-x-hidden relative">
       <Navbar />
 
       <section className="relative w-full overflow-hidden px-6 lg:px-8 py-16 lg:py-24">
-        <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-primary/10 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 left-0 -ml-32 -mb-32 w-80 h-80 bg-secondary/10 blur-[100px] rounded-full pointer-events-none" />
+        <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-primary/10 blur-[120px] rounded-full pointer-events-none animate-halo-pulse" />
+        <div className="absolute bottom-0 left-0 -ml-32 -mb-32 w-80 h-80 bg-secondary/10 blur-[100px] rounded-full pointer-events-none animate-halo-pulse" style={{ animationDelay: "-2.5s" }} />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-accent-gold/[0.05] blur-[120px] rounded-full pointer-events-none" />
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4">
-              <span className="text-xs uppercase tracking-widest text-primary-fixed-dim bg-primary/10 px-3 py-1 rounded-full font-medium">
+              <span className="text-xs uppercase tracking-widest text-primary-fixed-dim bg-primary-container/10 px-3 py-1 rounded-full font-medium border border-primary-container/25 shadow-[0_0_20px_rgba(0,242,254,0.15)]">
                 Database v4.2
               </span>
-              <div className="h-px flex-1 bg-gradient-to-r from-primary/20 to-transparent" />
+              <div className="h-px flex-1 bg-gradient-to-r from-primary/30 to-transparent" />
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-on-surface tracking-tight">
-              All Items
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-glow">
+              <span className="bg-gradient-to-r from-primary-container via-primary to-accent-gold bg-clip-text text-transparent">All Items</span>
             </h1>
-            <p className="text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
+            <p className="text-base sm:text-lg text-on-surface/80 max-w-2xl leading-relaxed">
               Explore the definitive index of value, demand, and market trends. Our real-time engine tracks thousands of trades to provide the most accurate pricing in the multiverse.
             </p>
           </div>
@@ -213,13 +214,14 @@ export default function ItemsPage() {
               return (
                 <div
                   key={item.id}
-                  className={`group relative bg-surface-glass backdrop-blur-xl rounded-xl p-5 border border-white/10 ${style.border} transition-all duration-300 hover:-translate-y-1 hover:shadow-lg`}
+                  className={`group divine-ring relative bg-surface-glass backdrop-blur-xl rounded-xl p-5 border border-white/10 ${style.border} transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_40px_rgba(0,242,254,0.15)]`}
                 >
                   <div className="relative aspect-square w-full rounded-lg overflow-hidden bg-surface-alt/50 mb-4 flex items-center justify-center">
+                    <div className="absolute inset-6 rounded-full bg-primary-container/10 blur-2xl opacity-0 group-hover:opacity-100 group-hover:animate-halo-pulse transition-opacity" />
                     <img
                       src={item.imageUrl}
                       alt={item.name}
-                      className="w-4/5 h-4/5 object-contain group-hover:scale-110 transition-transform duration-500"
+                      className="w-4/5 h-4/5 object-contain group-hover:scale-110 group-hover:drop-shadow-[0_0_22px_rgba(0,242,254,0.4)] transition-transform duration-500"
                       loading="lazy"
                     />
                     <div className="absolute top-3 left-3">
@@ -290,27 +292,40 @@ export default function ItemsPage() {
         </div>
       </section>
 
-      <section className="mt-12 bg-surface-container-low py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="mt-12 bg-surface-container-low/60 backdrop-blur-xl py-16 sm:py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div className="absolute -top-24 right-1/4 w-72 h-72 bg-primary-container/10 blur-[110px] rounded-full animate-halo-pulse pointer-events-none" />
+        <div className="max-w-7xl mx-auto relative">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-1">
-              <h2 className="text-2xl font-bold text-on-surface mb-4">Market Insights</h2>
+              <span className="section-kicker mb-2 inline-flex">Live Intelligence</span>
+              <h2 className="text-2xl font-bold text-on-surface mb-4">
+                Market <span className="text-sheen">Insights</span>
+              </h2>
               <p className="text-sm text-on-surface-variant leading-relaxed">
                 Our algorithms parse 50,000+ public trade offers daily to maintain the most accurate valuation index in the community.
               </p>
             </div>
             <div className="lg:col-span-2 grid grid-cols-2 md:grid-cols-3 gap-6">
-              <div className="p-6 bg-surface-container-highest rounded-2xl">
+              <div className="glow-stat-card p-6 rounded-2xl">
+                <span className="corner-line topl"></span>
+                <span className="corner-line leftl"></span>
+                <span className="shine-ray"></span>
                 <p className="text-xs text-primary-fixed-dim uppercase tracking-wider font-medium mb-2">Total Trades</p>
-                <p className="text-3xl font-bold text-on-surface">1.4M+</p>
+                <p className="text-3xl font-bold text-glow-cyan bg-gradient-to-r from-primary-container to-primary bg-clip-text text-transparent">1.4M+</p>
               </div>
-              <div className="p-6 bg-surface-container-highest rounded-2xl">
+              <div className="glow-stat-card p-6 rounded-2xl">
+                <span className="corner-line topl"></span>
+                <span className="corner-line leftl"></span>
+                <span className="shine-ray"></span>
                 <p className="text-xs text-secondary uppercase tracking-wider font-medium mb-2">Price Accuracy</p>
-                <p className="text-3xl font-bold text-on-surface">99.8%</p>
+                <p className="text-3xl font-bold text-glow-pink bg-gradient-to-r from-secondary-container to-secondary bg-clip-text text-transparent">99.8%</p>
               </div>
-              <div className="p-6 bg-surface-container-highest rounded-2xl">
+              <div className="glow-stat-card p-6 rounded-2xl">
+                <span className="corner-line topl"></span>
+                <span className="corner-line leftl"></span>
+                <span className="shine-ray"></span>
                 <p className="text-xs text-accent-gold uppercase tracking-wider font-medium mb-2">Active Users</p>
-                <p className="text-3xl font-bold text-on-surface">12.5k</p>
+                <p className="text-3xl font-bold text-glow-gold bg-gradient-to-r from-accent-gold to-tertiary-container bg-clip-text text-transparent">12.5k</p>
               </div>
             </div>
           </div>

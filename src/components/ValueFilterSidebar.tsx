@@ -119,7 +119,7 @@ export default function ValueFilterSidebar({
     <aside className="w-full lg:w-[280px] shrink-0 flex flex-col gap-8">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold text-on-surface flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary">filter_list</span>
+          <span className="material-symbols-outlined text-primary drop-shadow-[0_0_10px_rgba(0,242,254,0.6)]">filter_list</span>
           Filters
         </h2>
         {hasFilters && (
@@ -128,16 +128,18 @@ export default function ValueFilterSidebar({
           </button>
         )}
       </div>
-      <ValueFilterControls
-        query={query}
-        onQueryChange={onQueryChange}
-        selectedRarities={selectedRarities}
-        onRarityToggle={onRarityToggle}
-        selectedTypes={selectedTypes}
-        onTypeToggle={onTypeToggle}
-        activeTier={activeTier}
-        onTierChange={onTierChange}
-      />
+      <div className="glass-card rounded-2xl p-5 flex flex-col gap-6">
+        <ValueFilterControls
+          query={query}
+          onQueryChange={onQueryChange}
+          selectedRarities={selectedRarities}
+          onRarityToggle={onRarityToggle}
+          selectedTypes={selectedTypes}
+          onTypeToggle={onTypeToggle}
+          activeTier={activeTier}
+          onTierChange={onTierChange}
+        />
+      </div>
     </aside>
   );
 }

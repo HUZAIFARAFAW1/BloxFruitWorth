@@ -37,6 +37,8 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 w-full z-50 bg-[#08080b]/80 backdrop-blur-md border-b border-white/5">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary-container/60 to-transparent pointer-events-none" aria-hidden="true"></div>
+      <div className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-primary-container/[0.07] to-transparent pointer-events-none" aria-hidden="true"></div>
       <div className="h-16 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-3 shrink-0">
           <img

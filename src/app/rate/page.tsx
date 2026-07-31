@@ -106,7 +106,7 @@ export default function RatePage() {
   }, [ratings]);
 
   return (
-    <main className="min-h-screen bg-background text-on-surface">
+    <main className="min-h-screen bg-background text-on-surface heavenly-bg overflow-x-hidden relative">
       <div className="fixed inset-0 pointer-events-none z-0">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 blur-[100px] rounded-full" />
         <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-accent-gold/5 blur-[80px] rounded-full" />
@@ -115,9 +115,14 @@ export default function RatePage() {
       <div className="max-w-4xl mx-auto px-6 py-12 relative z-10">
         <Reveal delay={0}>
           <div className="flex items-center gap-3 mb-10">
-            <div className="w-2 h-10 bg-primary-container rounded-full" />
+            <div className="relative shrink-0">
+              <span className="absolute -inset-1 bg-primary-container/40 blur-md rounded-full animate-halo-pulse"></span>
+              <div className="relative w-2 h-10 bg-primary-container rounded-full"></div>
+            </div>
             <div>
-              <h1 className="text-3xl font-bold text-on-surface">Rate the Market</h1>
+              <h1 className="text-3xl font-bold text-glow">
+                <span className="bg-gradient-to-r from-primary-container via-primary to-accent-gold bg-clip-text text-transparent">Rate the Market</span>
+              </h1>
               <p className="text-sm text-on-surface-variant">Share your experience with Blox Fruits trading.</p>
             </div>
           </div>
@@ -126,7 +131,10 @@ export default function RatePage() {
         {/* Stats Overview */}
         <Reveal delay={100}>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            <div className="bg-surface-container/60 backdrop-blur-xl rounded-2xl p-6 border border-white/5 flex flex-col items-center justify-center gap-3">
+            <div className="glow-stat-card rounded-2xl p-6 flex flex-col items-center justify-center gap-3">
+              <span className="corner-line topl"></span>
+              <span className="corner-line leftl"></span>
+              <span className="shine-ray"></span>
               <div className="relative flex items-center justify-center">
                 <CircularProgress value={Math.round(avg)} size={110} strokeWidth={7} color={avgColor} />
                 <div className="absolute flex flex-col items-center">
@@ -134,13 +142,16 @@ export default function RatePage() {
                 </div>
               </div>
               <div className="text-center">
-                <span className="text-2xl font-bold text-on-surface" style={{ color: avgColor }}>{avg.toFixed(1)}</span>
+                <span className="text-2xl font-bold" style={{ color: avgColor, textShadow: `0 0 18px ${avgColor}66` }}>{avg.toFixed(1)}</span>
                 <span className="text-sm text-on-surface-variant ml-1">/ 5</span>
               </div>
               <p className="text-xs text-on-surface-variant">{ratings.length} {ratings.length === 1 ? "review" : "reviews"}</p>
             </div>
 
-            <div className="md:col-span-2 bg-surface-container/60 backdrop-blur-xl rounded-2xl p-6 border border-white/5">
+            <div className="md:col-span-2 glow-stat-card rounded-2xl p-6">
+              <span className="corner-line topl"></span>
+              <span className="corner-line leftl"></span>
+              <span className="shine-ray"></span>
               <p className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-4">Score Distribution</p>
               <div className="flex flex-col gap-2">
                 {[5, 4, 3, 2, 1].map((n) => {
@@ -167,8 +178,10 @@ export default function RatePage() {
 
         {/* Submit Form */}
         <Reveal delay={200}>
-          <form onSubmit={handleSubmit} className="bg-surface-container/60 backdrop-blur-xl rounded-2xl p-6 lg:p-8 border border-white/5 mb-10">
-            <h2 className="text-xl font-semibold text-on-surface mb-6">Leave a Review</h2>
+          <form onSubmit={handleSubmit} className="divine-ring bg-surface-container/60 backdrop-blur-xl rounded-2xl p-6 lg:p-8 border border-white/5 mb-10">
+            <h2 className="text-xl font-semibold text-on-surface mb-6">
+              Leave a <span className="text-sheen">Review</span>
+            </h2>
             <div className="flex flex-col gap-5">
               {user && (
                 <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-surface-alt/40 border border-white/5">
@@ -266,7 +279,7 @@ export default function RatePage() {
           <div className="space-y-3">
             {paged.map((r, i) => (
               <Reveal key={r.id} delay={i * 30}>
-                <div className="group bg-surface-container-low/40 backdrop-blur-sm rounded-xl p-5 border border-white/5 hover:border-white/10 transition-all duration-300">
+                <div className="group divine-ring bg-surface-container-low/40 backdrop-blur-sm rounded-xl p-5 border border-white/5 hover:border-primary-container/30 hover:shadow-[0_0_30px_rgba(0,242,254,0.1)] transition-all duration-300">
                   <div className="flex justify-between items-start mb-2">
                     <div className="flex items-center gap-3">
                       <div

@@ -42,9 +42,10 @@ export default function DiscordWidget() {
       href={DISCORD_INVITE}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative block rounded-2xl border border-white/[0.06] bg-[#0e0e14] p-6 overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:border-brand-discord/40 hover:shadow-[0_0_30px_rgba(88,101,242,0.15)]"
+      className="group divine-ring relative block rounded-2xl border border-white/[0.06] bg-surface-glass p-6 overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:border-brand-discord/40 hover:shadow-[0_0_35px_rgba(88,101,242,0.2)]"
     >
       <div className="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-brand-discord/10 blur-[60px] transition-opacity duration-300 group-hover:opacity-100 opacity-60" />
+      <div className="absolute -bottom-20 -left-16 w-44 h-44 rounded-full bg-primary-container/[0.07] blur-[70px] transition-opacity duration-300 group-hover:opacity-100 opacity-40" />
       <div className="flex items-center gap-3 mb-4">
         <div className="w-11 h-11 rounded-2xl bg-brand-discord/15 flex items-center justify-center shrink-0">
           <svg className="w-6 h-6 fill-brand-discord" viewBox="0 0 127.14 96.36" aria-hidden="true">

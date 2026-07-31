@@ -7,8 +7,10 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-surface-container-lowest pt-16 sm:pt-20 pb-12 border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="relative w-full bg-surface-container-lowest pt-16 sm:pt-20 pb-12 border-t border-white/5 overflow-hidden">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary-container/50 via-30% via-tertiary-container/40 to-transparent pointer-events-none" aria-hidden="true"></div>
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary-container/[0.05] blur-[130px] pointer-events-none" aria-hidden="true"></div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-x-8 gap-y-12 mb-16">
           <div className="col-span-2 lg:col-span-2">
             <div className="flex items-center gap-3 mb-6">

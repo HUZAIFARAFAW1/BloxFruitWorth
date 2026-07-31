@@ -70,11 +70,11 @@ export default function PriceHistoryChart({ name, value, trend, days = 7 }: Pric
   const gradientId = `history-${name.replace(/[^a-zA-Z0-9]/g, "").toLowerCase()}`;
 
   return (
-    <div className="rounded-2xl border border-gray-800 bg-[#11131b] p-5">
+    <div className="divine-ring rounded-2xl border border-white/10 bg-surface-container-low p-5">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <span className="material-symbols-outlined text-[18px] text-primary-container/60">monitoring</span>
-          <p className="text-xs text-gray-500 uppercase tracking-wider font-medium">7-Day Price History</p>
+          <p className="text-xs text-on-surface-variant/70 uppercase tracking-wider font-medium">7-Day Price History</p>
         </div>
         <span className={`text-[11px] font-semibold uppercase tracking-wider ${isUp ? "text-status-success" : trend === "Dropping" ? "text-status-error" : "text-on-surface-variant"}`}>
           {trend === "Rising" ? "▲ Trending Up" : trend === "Dropping" ? "▼ Trending Down" : "— Stable"}
@@ -112,6 +112,7 @@ export default function PriceHistoryChart({ name, value, trend, days = 7 }: Pric
                 border: "1px solid rgba(255,255,255,0.1)",
                 borderRadius: 12,
                 fontSize: 12,
+                boxShadow: "0 0 30px rgba(0,242,254,0.08)",
               }}
               labelStyle={{ color: "#e5e1e6", fontWeight: 600 }}
               formatter={(val) => [formatValue(Number(val)), "Value"]}

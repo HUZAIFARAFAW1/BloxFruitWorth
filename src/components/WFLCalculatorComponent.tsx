@@ -153,8 +153,9 @@ function SidePanel({
   const emptyText = side === 'you' ? 'Add items to your side' : 'Add items to their side';
 
   return (
-    <div className="flex flex-col gap-6 bg-surface-container/30 backdrop-blur-xl rounded-3xl p-3 sm:p-8 border border-white/5 shadow-2xl relative overflow-hidden group">
+    <div className="divine-ring flex flex-col gap-6 bg-surface-container/30 backdrop-blur-xl rounded-3xl p-3 sm:p-8 border border-white/5 shadow-2xl relative overflow-hidden group">
       <div className={`absolute top-0 ${side === 'you' ? 'right-0' : 'left-0'} w-32 h-32 ${glowClass} blur-[80px] rounded-full transition-colors`} />
+      <div className={`absolute -top-16 -left-16 w-56 h-56 ${side === 'you' ? 'bg-primary-container/10' : 'bg-secondary-container/10'} blur-[90px] rounded-full animate-halo-pulse pointer-events-none`} />
       <div className="flex justify-between items-end gap-4">
         <div>
           <span className={`text-[11px] font-semibold uppercase tracking-[0.2em] ${textColor} mb-1 block`}>{sideLabel}</span>
@@ -392,17 +393,17 @@ export default function WFLCalculatorComponent() {
           />
 
           <div className="flex lg:flex-col items-center justify-center gap-6 py-4 lg:py-0">
-            <div className="hidden lg:block w-[1px] h-32 bg-gradient-to-b from-transparent via-white/10 to-transparent" />
+            <div className="hidden lg:block w-[1px] h-32 bg-gradient-to-b from-transparent via-primary-container/30 to-transparent" />
             <div className="flex flex-col items-center gap-2.5 sm:gap-4">
               <div
-                className={`px-3 py-1.5 sm:px-6 sm:py-3 rounded-full border font-bold text-base sm:text-xl shadow-xl transition-all duration-300 ${result.classes}`}
+                className={`px-3 py-1.5 sm:px-6 sm:py-3 rounded-full border font-bold text-base sm:text-xl shadow-[0_0_35px_rgba(0,242,254,0.25)] transition-all duration-300 ${result.classes}`}
               >
                 {result.label}
               </div>
-              <div className="flex flex-col items-center gap-2 bg-surface-alt/50 p-2.5 sm:p-4 rounded-2xl border border-white/5 min-w-[130px] sm:min-w-[160px]">
+              <div className="flex flex-col items-center gap-2 bg-surface-alt/50 p-2.5 sm:p-4 rounded-2xl border border-primary-container/20 shadow-[0_0_25px_rgba(0,242,254,0.1)] min-w-[130px] sm:min-w-[160px]">
                 <div className="flex flex-col items-center">
                   <span className="text-xs sm:text-sm font-medium text-on-surface-variant">Difference</span>
-                  <span className={`text-xl sm:text-2xl font-bold ${result.percentClasses}`}>{result.percent}</span>
+                  <span className={`text-xl sm:text-2xl font-bold ${result.percentClasses} drop-shadow-[0_0_12px_rgba(0,242,254,0.35)]`}>{result.percent}</span>
                   <span className={`mt-1 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${result.verdict === 'Win' ? 'bg-status-success/10 text-status-success border border-status-success/30' : result.verdict === 'Loss' ? 'bg-status-error/10 text-status-error border border-status-error/30' : 'bg-white/5 text-on-surface-variant border border-white/10'}`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${result.verdict === 'Win' ? 'bg-status-success' : result.verdict === 'Loss' ? 'bg-status-error' : 'bg-on-surface-variant'}`} />
                     {result.verdict === 'Win' ? 'Win (>5%)' : result.verdict === 'Loss' ? 'Loss (<-5%)' : 'Fair'}

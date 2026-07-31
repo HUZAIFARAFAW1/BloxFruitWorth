@@ -23,9 +23,9 @@ function LoginContent() {
 
   return (
     <div className="flex-1 flex items-center justify-center px-6 relative overflow-hidden">
-      <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen opacity-50" />
-      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-secondary-container/20 rounded-full blur-[100px] pointer-events-none mix-blend-screen opacity-40" />
-      <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at center, transparent 0%, var(--tw-colors-background) 100%), linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px)", backgroundSize: "100% 100%, 40px 40px, 40px 40px" }} />
+      <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen opacity-50 animate-halo-pulse" />
+      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-secondary-container/20 rounded-full blur-[100px] pointer-events-none mix-blend-screen opacity-40 animate-halo-pulse" style={{ animationDelay: "-2.5s" }} />
+      <div className="absolute inset-0 pointer-events-none bg-grid mask-fade-circle" />
 
       <div className="w-full max-w-[440px] relative z-10">
         <div className="flex flex-col items-center mb-8">
@@ -38,8 +38,9 @@ function LoginContent() {
           <p className="text-base text-on-surface-variant text-center opacity-80">The premier trading hub.</p>
         </div>
 
-        <div className="bg-surface-alt/60 backdrop-blur-[24px] rounded-3xl p-8 relative overflow-hidden shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)]">
+        <div className="divine-ring bg-surface-alt/60 backdrop-blur-[24px] rounded-3xl p-8 relative overflow-hidden shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)]">
           <div className="absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/5 pointer-events-none" />
+          <div className="absolute -top-24 -right-24 w-56 h-56 bg-primary-container/10 blur-[90px] rounded-full animate-halo-pulse pointer-events-none" />
           <h2 className="text-lg font-semibold text-on-surface text-center mb-8">Sign In</h2>
 
           {errorMessage && (
@@ -113,7 +114,7 @@ function LoginContent() {
 
 export default function LoginPage() {
   return (
-    <main className="min-h-screen flex flex-col bg-background">
+    <main className="min-h-screen flex flex-col bg-background heavenly-bg">
       <Navbar />
       <Suspense fallback={<div className="flex-1 flex items-center justify-center"><p className="text-on-surface-variant">Loading...</p></div>}>
         <LoginContent />

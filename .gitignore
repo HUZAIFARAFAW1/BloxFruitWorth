@@ -44,3 +44,6 @@ next-env.d.ts
 
 # local tools
 /OpenManus
+
+# opencode local config
+opencode.json

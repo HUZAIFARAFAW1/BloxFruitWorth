@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import FruitCatalog from "@/components/FruitCatalog";
 import ValueListHeader from "@/components/ValueListHeader";
 import ValueCTA from "@/components/ValueCTA";
+import BackgroundFX from "@/components/BackgroundFX";
 
 export const revalidate = 600;
 
@@ -25,12 +26,15 @@ export default async function ValuesPage({ searchParams }: ValuesPageProps) {
   const params = await searchParams;
 
   return (
-    <main className="min-h-screen bg-background text-on-surface">
-      <Navbar />
-      <ValueListHeader />
-      <FruitCatalog initialRarity={params.rarity} initialSort={params.sort} />
-      <ValueCTA />
-      <Footer />
+    <main className="min-h-screen bg-background text-on-surface overflow-x-hidden heavenly-bg relative">
+      <BackgroundFX />
+      <div className="relative z-10">
+        <Navbar />
+        <ValueListHeader />
+        <FruitCatalog initialRarity={params.rarity} initialSort={params.sort} />
+        <ValueCTA />
+        <Footer />
+      </div>
     </main>
   );
 }

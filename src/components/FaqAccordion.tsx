@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from "react";
+import SectionHeader from "@/components/SectionHeader";
 
 const faqItems = [
   {
@@ -23,10 +24,22 @@ export default function FaqAccordion() {
   return (
     <section className="w-full px-6 lg:px-8 py-16 sm:py-24">
       <div className="max-w-3xl mx-auto">
-        <h2 className="text-headline-lg text-on-surface mb-10 sm:mb-12 text-center">Frequently Asked</h2>
+        <div className="mb-10 sm:mb-12 flex justify-center">
+          <div className="text-center">
+            <span className="section-kicker">Need Help?</span>
+            <h2 className="text-headline-lg text-on-surface mt-2 bg-gradient-to-r from-on-surface via-primary to-on-surface bg-clip-text text-transparent">Frequently Asked</h2>
+          </div>
+        </div>
         <div className="space-y-4">
           {faqItems.map((item, i) => (
-            <div key={i} className="group bg-white/5 rounded-2xl overflow-hidden border border-white/5 transition-colors hover:bg-white/[0.07]">
+            <div
+              key={i}
+              className={`group rounded-2xl overflow-hidden border transition-all duration-300 ${
+                openIndex === i
+                  ? "divine-ring bg-surface-glass shadow-[0_0_35px_rgba(0,242,254,0.12)]"
+                  : "bg-white/5 border-white/5 hover:bg-white/[0.07] hover:border-white/10"
+              }`}
+            >
               <button
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
                 aria-expanded={openIndex === i}
@@ -36,8 +49,10 @@ export default function FaqAccordion() {
               >
                 <span className="text-body-md sm:text-body-lg text-on-surface">{item.q}</span>
                 <span
-                  className={`material-symbols-outlined transition-transform duration-300 text-on-surface-variant shrink-0 ${
-                    openIndex === i ? "rotate-180" : ""
+                  className={`material-symbols-outlined transition-transform duration-300 shrink-0 ${
+                    openIndex === i
+                      ? "rotate-180 text-primary-container drop-shadow-[0_0_8px_rgba(0,242,254,0.7)]"
+                      : "text-on-surface-variant"
                   }`}
                   aria-hidden="true"
                 >

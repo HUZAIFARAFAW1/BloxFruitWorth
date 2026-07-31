@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -35,7 +35,6 @@ interface TradeAd {
 }
 
 const MAX_SLOTS = 4;
-const STORAGE_KEY = "bloxfruitsworth_trade_ads";
 const AD_EXPIRY_MS = 60 * 60 * 1000; // 1 hour
 const allItems: TradeItem[] = itemsData.items;
 
@@ -50,20 +49,6 @@ const itemCategories = [
   { key: "Gamepasses", label: "Gamepasses" },
   { key: "Fruit Skins", label: "Fruit Skins" },
 ];
-
-function loadAds(): TradeAd[] {
-  if (typeof window === "undefined") return [];
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveAds(ads: TradeAd[]) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(ads));
-}
 
 function timeAgo(timestamp: number): string {
   const diff = Date.now() - timestamp;
@@ -209,12 +194,9 @@ function SlotButton({ slot, index, onSelect, onRemove }: { slot: TradeItem | nul
 
 export default function TradingPage() {
   const { user } = useAuth();
-  const [ads, setAds] = useState<TradeAd[]>(() => {
-    const loaded = loadAds();
-    const live = loaded.filter((a) => !isExpired(a));
-    if (live.length !== loaded.length) saveAds(live);
-    return live;
-  });
+  const [ads, setAds] = useState<TradeAd[]>([]);
+  const [adsLoading, setAdsLoading] = useState(true);
+  const [adsError, setAdsError] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [offeringSlots, setOfferingSlots] = useState<(TradeItem | null)[]>(Array(MAX_SLOTS).fill(null));
   const [requestingSlots, setRequestingSlots] = useState<(TradeItem | null)[]>(Array(MAX_SLOTS).fill(null));
@@ -235,15 +217,49 @@ export default function TradingPage() {
   const haveNames = useMemo(() => haveFilterItems.filter(Boolean).map(i => i!.name), [haveFilterItems]);
   const wantNames = useMemo(() => wantFilterItems.filter(Boolean).map(i => i!.name), [wantFilterItems]);
 
+  const fetchAds = useCallback(async () => {
+    try {
+      const res = await fetch("/api/ads");
+      if (!res.ok) throw new Error(`Failed to load ads (${res.status})`);
+      const data = await res.json();
+      setAds(data.ads || []);
+      setAdsError("");
+    } catch (err) {
+      setAdsError(err instanceof Error ? err.message : "Failed to load trade ads");
+    } finally {
+      setAdsLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
-    const timer = setInterval(() => {
-      setAds((prev) => {
-        const live = prev.filter((a) => !isExpired(a));
-        if (live.length !== prev.length) saveAds(live);
-        return live;
-      });
-    }, 30000);
-    return () => clearInterval(timer);
+    let cancelled = false;
+    const controller = new AbortController();
+
+    async function refresh() {
+      try {
+        const res = await fetch("/api/ads", { signal: controller.signal });
+        if (!res.ok) throw new Error(`Failed to load ads (${res.status})`);
+        const data = await res.json();
+        if (!cancelled) {
+          setAds(data.ads || []);
+          setAdsError("");
+        }
+      } catch (err) {
+        if (!cancelled && !controller.signal.aborted) {
+          setAdsError(err instanceof Error ? err.message : "Failed to load trade ads");
+        }
+      } finally {
+        if (!cancelled) setAdsLoading(false);
+      }
+    }
+
+    refresh();
+    const timer = setInterval(refresh, 30000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+      controller.abort();
+    };
   }, []);
 
   const filteredItems = useMemo(() => {
@@ -349,7 +365,7 @@ export default function TradingPage() {
     }
   }
 
-  function handlePost(e: React.FormEvent) {
+  async function handlePost(e: React.FormEvent) {
     e.preventDefault();
     if (!user || !offeringText || !requestingText) return;
     const link = serverLink.trim();
@@ -365,19 +381,40 @@ export default function TradingPage() {
       offersCount: 0,
       serverLink: validLink ? link : undefined,
     };
-    const updated = [newAd, ...ads];
-    setAds(updated);
-    saveAds(updated);
+    try {
+      const res = await fetch("/api/ads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          offering: offeringText,
+          requesting: requestingText,
+          serverLink: validLink ? link : "",
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.ad) {
+        setAds((prev) => [data.ad, ...prev]);
+      } else {
+        if (res.status === 401) {
+          setAdsError("You must be signed in to post a trade ad.");
+        } else {
+          setAdsError(data?.error || "Failed to post trade ad — showing it locally only.");
+          setAds((prev) => [newAd, ...prev]);
+        }
+      }
+    } catch {
+      setAdsError("Network error — showing your ad locally only.");
+      setAds((prev) => [newAd, ...prev]);
+    }
     setOfferingSlots(Array(MAX_SLOTS).fill(null));
     setRequestingSlots(Array(MAX_SLOTS).fill(null));
     setServerLink("");
     setShowForm(false);
   }
 
-  function deleteAd(id: string) {
-    const updated = ads.filter(a => a.id !== id);
-    setAds(updated);
-    saveAds(updated);
+  async function deleteAd(id: string) {
+    fetch(`/api/ads/${id}`, { method: "DELETE" }).catch(() => {});
+    setAds((prev) => prev.filter(a => a.id !== id));
   }
 
   const filtered = useMemo(() => {
@@ -401,7 +438,7 @@ export default function TradingPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background heavenly-bg overflow-x-hidden relative">
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div className="absolute top-1/4 left-[-10%] w-[40vw] h-[40vw] rounded-full bg-primary-container opacity-[0.03] blur-[100px]"></div>
         <div className="absolute bottom-1/4 right-[-10%] w-[30vw] h-[30vw] rounded-full bg-secondary opacity-[0.02] blur-[80px]"></div>
@@ -411,21 +448,24 @@ export default function TradingPage() {
 
       <div className="w-full max-w-7xl mx-auto px-4 lg:px-12 py-8 lg:py-12 flex flex-col gap-8 relative z-10">
         {/* Header */}
-        <div className="relative w-full rounded-2xl bg-surface-container-high/40 backdrop-blur-2xl p-6 lg:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 overflow-hidden">
+        <div className="divine-ring relative w-full rounded-2xl bg-surface-container-high/40 backdrop-blur-2xl p-6 lg:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 overflow-hidden">
+          <div className="absolute -top-20 -right-20 w-72 h-72 bg-primary-container/10 blur-[100px] rounded-full animate-halo-pulse" />
           <div className="absolute inset-0 pointer-events-none border border-white/5 rounded-2xl" />
           <div className="flex flex-col gap-2 z-10">
             <div className="flex items-center gap-3">
-              <span className="material-symbols-outlined text-primary-fixed-dim text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>currency_exchange</span>
-              <h1 className="text-3xl font-bold tracking-tight text-on-surface">Trade Ads</h1>
+              <span className="material-symbols-outlined text-primary-fixed-dim text-3xl drop-shadow-[0_0_14px_rgba(0,242,254,0.7)]" style={{ fontVariationSettings: "'FILL' 1" }}>currency_exchange</span>
+              <h1 className="text-3xl font-bold tracking-tight text-glow">
+                <span className="bg-gradient-to-r from-primary-container via-primary to-accent-gold bg-clip-text text-transparent">Trade Ads</span>
+              </h1>
             </div>
-            <p className="text-sm text-on-surface-variant max-w-lg leading-relaxed">Post trade ads with up to 4 items per side. Find the perfect deal. Ads auto-expire after 1 hour.</p>
+            <p className="text-sm text-on-surface/80 max-w-lg leading-relaxed">Post trade ads with up to 4 items per side. Find the perfect deal. Ads auto-expire after 1 hour.</p>
           </div>
           <div className="flex flex-wrap items-center gap-4 z-10 w-full md:w-auto">
             <div className="flex items-center bg-surface-alt/50 rounded-lg p-1 backdrop-blur-md overflow-x-auto no-scrollbar max-w-full">
               {(["all", "active", "completed"] as const).map((f) => (
                 <button key={f} onClick={() => setFilter(f)}
                   className={`px-4 py-3 rounded-md text-sm font-medium transition-all min-h-11 whitespace-nowrap ${
-                    filter === f ? "bg-surface-tint/10 text-primary-fixed" : "text-on-surface-variant hover:text-on-surface"
+                    filter === f ? "bg-primary-container/10 text-primary-fixed shadow-[inset_0_0_0_1px_rgba(0,242,254,0.3)]" : "text-on-surface-variant hover:text-on-surface"
                   }`}>
                   {f === "all" ? "All" : f === "active" ? "Active" : "Completed"}
                   {f !== "completed" && <span> ({f === "all" ? allCount : activeCount})</span>}
@@ -632,7 +672,21 @@ export default function TradingPage() {
         )}
 
         {/* Ad list */}
-        {filtered.length === 0 ? (
+        {adsLoading ? (
+          <div className="flex flex-col items-center justify-center py-20 opacity-60">
+            <span className="material-symbols-outlined text-4xl text-on-surface-variant animate-spin mb-4" style={{ fontVariationSettings: "'wght' 200" }}>progress_activity</span>
+            <p className="text-sm text-on-surface-variant">Loading trade ads...</p>
+          </div>
+        ) : adsError ? (
+          <div className="flex flex-col items-center justify-center py-20 opacity-70">
+            <span className="material-symbols-outlined text-5xl text-status-error mb-4" style={{ fontVariationSettings: "'wght' 200" }}>cloud_off</span>
+            <p className="text-lg font-semibold text-on-surface-variant">Could not load trade ads</p>
+            <p className="text-sm text-on-surface-variant/70 mt-1 max-w-sm text-center">{adsError}</p>
+            <button onClick={fetchAds} className="mt-4 px-5 py-2.5 rounded-lg bg-primary-container/10 text-primary-container hover:bg-primary-container/20 text-sm font-medium">
+              Retry
+            </button>
+          </div>
+        ) : filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 opacity-50">
             <span className="material-symbols-outlined text-6xl text-on-surface-variant mb-4" style={{ fontVariationSettings: "'wght' 200" }}>inbox</span>
             <p className="text-2xl font-semibold text-on-surface-variant">No ads found</p>
@@ -647,8 +701,8 @@ export default function TradingPage() {
               const color = getAvatarColor(ad.poster);
 
               return (
-                <div key={ad.id} className={`group relative rounded-2xl p-5 transition-all duration-300 ${
-                  isCompleted ? "bg-surface-container-low/20 backdrop-blur-xl opacity-70 grayscale-[30%]" : "bg-surface-container-high/30 backdrop-blur-xl hover:bg-surface-container-high/50"
+                <div key={ad.id} className={`group relative divine-ring rounded-2xl p-5 transition-all duration-300 ${
+                  isCompleted ? "bg-surface-container-low/20 backdrop-blur-xl opacity-70 grayscale-[30%]" : "bg-surface-container-high/30 backdrop-blur-xl hover:bg-surface-container-high/50 hover:shadow-[0_0_45px_rgba(0,242,254,0.12)]"
                 }`}>
                   <div className={`absolute inset-0 pointer-events-none border border-white/5 rounded-2xl ${!isCompleted ? "group-hover:border-primary-container/20 transition-colors" : ""}`} />
                   <div className="flex justify-between items-start mb-6 relative z-10">
@@ -733,7 +787,8 @@ export default function TradingPage() {
       {showItemSelector && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-background/80 backdrop-blur-md" onClick={() => setShowItemSelector(false)} />
-          <div className="relative w-full max-w-2xl bg-surface-container-high rounded-3xl border border-white/10 shadow-[0_32px_64px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col max-h-[calc(100dvh-2rem)] lg:max-h-[819px]">
+          <div className="relative w-full max-w-2xl bg-surface-container-high rounded-3xl border border-white/10 shadow-[0_32px_64px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col max-h-[calc(100dvh-2rem)] lg:max-h-[819px] divine-ring">
+            <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary-container/10 blur-[90px] rounded-full animate-halo-pulse pointer-events-none" />
             <div className="p-5 sm:p-6 border-b border-white/5 flex flex-col gap-4">
               <div className="flex justify-between items-center">
                 <h2 className="text-2xl font-bold text-on-surface">
@@ -757,9 +812,9 @@ export default function TradingPage() {
             <div className="flex-1 overflow-y-auto p-6 grid grid-cols-2 sm:grid-cols-3 gap-4">
               {filteredItems.map((item) => (
                 <button key={item.id} onClick={() => selectItem(item)}
-                  className="flex flex-col gap-2 p-4 bg-surface-alt rounded-2xl border border-white/5 hover:border-primary/50 transition-all cursor-pointer group text-left">
+                  className="flex flex-col gap-2 p-4 bg-surface-alt rounded-2xl border border-white/5 hover:border-primary-container/50 hover:shadow-[0_0_25px_rgba(0,242,254,0.15)] transition-all cursor-pointer group text-left">
                   <div className="aspect-square rounded-xl bg-surface-container overflow-hidden flex items-center justify-center">
-                    <img src={item.imageUrl} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                    <img src={item.imageUrl} alt="" className="w-full h-full object-cover group-hover:scale-110 group-hover:drop-shadow-[0_0_18px_rgba(0,242,254,0.4)] transition-transform duration-500" />
                   </div>
                   <div className="text-sm font-medium text-on-surface truncate">{item.name}</div>
                   <div className="text-[11px] font-semibold text-accent-gold">{formatValue(item.valueBeli)}</div>
