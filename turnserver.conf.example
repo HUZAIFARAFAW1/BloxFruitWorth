@@ -1,0 +1,52 @@
+# ============================================================
+# COTURN - Bloxworth TURN relay (voice calls behind NAT)
+# Place at: /etc/turnserver.conf  (Debian/Ubuntu: coturn package)
+# Systemd: sudo systemctl enable --now coturn
+# ============================================================
+
+# --- Authentication: REST API (matches /api/voice/token) ---
+# The Next.js app computes:
+#   username  = "<expiry-epoch>:<robloxId>"
+#   credential = base64url( HMAC-SHA1(static-auth-secret, username) )
+# DO NOT set lt-cred-mech or userdb when using use-auth-secret.
+use-auth-secret
+static-auth-secret=REPLACE_WITH_YOUR_TURN_SECRET
+
+# --- Listening ---
+listening-port=3478
+tls-listening-port=5349
+fingerprint
+
+# --- Relay ports (open this UDP range in your firewall) ---
+min-port=49160
+max-port=49200
+
+# --- TLS (recommended; enables turn: 5349 + DTLS) ---
+# Generate with: sudo openssl req -x509 -newkey rsa:2048 -keyout /etc/turnserver.key -out /etc/turnserver.crt -days 365 -nodes
+cert=/etc/turnserver.crt
+pkey=/etc/turnserver.key
+no-tlsv1
+no-tlsv1_1
+
+# --- NAT / deployment ---
+# Public IP of the VPS (required when the server is behind NAT/Docker).
+external-ip=YOUR_VPS_PUBLIC_IP
+# Uncomment if running inside Docker on a bridged network:
+# listening-device=eth0
+
+# --- Behaviour / hardening ---
+realm=bloxworth
+server-name=bloxworth-turn
+no-multicast-peers
+no-loopback-peers
+denied-peer-ip=10.0.0.0/8
+denied-peer-ip=172.16.0.0/12
+denied-peer-ip=192.168.0.0/16
+denied-peer-ip=169.254.0.0/16
+no-cli
+# stderr logging (journalctl -u coturn):
+log-file=/var/log/turnserver.log
+simple-log
+
+# --- Optional: enforce STUN + TURN only from your site's IPs ---
+# allowed-peer-ip=YOUR_WEBSITE_IP

@@ -6,6 +6,8 @@ import {
   getRobloxUserDetails,
   setSessionCookie,
 } from "@/lib/auth";
+import { supabase } from "@/lib/supabase";
+import { upsertUser } from "@/lib/users";
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
@@ -41,6 +43,10 @@ export async function GET(request: NextRequest) {
       createdAt: details.createdAt,
     };
 
+    if (supabase) {
+      const { error } = await upsertUser(supabase, user);
+      if (error) console.error("users upsert error:", error.message);
+    }
     await setSessionCookie(user);
     return NextResponse.redirect(new URL("/profile", request.url));
   } catch (err) {

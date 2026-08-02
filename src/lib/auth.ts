@@ -21,9 +21,16 @@ export interface RobloxUser {
   createdAt: string;
 }
 
-const JWT_SECRET = new TextEncoder().encode(
-  process.env.NEXTAUTH_SECRET || "dev-secret-change-in-production"
-);
+function getJwtSecret(): Uint8Array {
+  const secret = process.env.NEXTAUTH_SECRET;
+  if (!secret) {
+    throw new Error(
+      "NEXTAUTH_SECRET is not set - session signing is disabled. Add it to your environment variables."
+    );
+  }
+  return new TextEncoder().encode(secret);
+}
+
 const SESSION_COOKIE = "bloxfruitsworth_session";
 const STATE_COOKIE = "bloxfruitsworth_oauth_state";
 
@@ -42,12 +49,12 @@ export async function createSessionToken(user: RobloxUser): Promise<string> {
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("7d")
-    .sign(JWT_SECRET);
+    .sign(getJwtSecret());
 }
 
 export async function verifySessionToken(token: string): Promise<RobloxSession | null> {
   try {
-    const { payload } = await jwtVerify(token, JWT_SECRET);
+    const { payload } = await jwtVerify(token, getJwtSecret());
     return payload as unknown as RobloxSession;
   } catch {
     return null;

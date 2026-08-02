@@ -2,8 +2,6 @@ import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 
-const AD_EXPIRY_MS = 60 * 60 * 1000;
-
 interface AdRow {
   id: string;
   poster: string;
@@ -37,7 +35,6 @@ export async function GET() {
     .from("trade_ads")
     .select("*")
     .eq("status", "active")
-    .gte("created_at", new Date(Date.now() - AD_EXPIRY_MS).toISOString())
     .order("created_at", { ascending: false });
 
   if (error) {

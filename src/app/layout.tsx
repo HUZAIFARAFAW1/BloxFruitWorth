@@ -1,10 +1,16 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { AuthProvider } from "@/context/AuthContext";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import MobileNav from "@/components/MobileNav";
 import Script from "next/script";
 import "./globals.css";
+
+const GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE = "GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,12 +22,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bloxfruitsworth.example";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bloxworth-three.vercel.app";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#131316",
 };
 
 export const metadata: Metadata = {
@@ -29,23 +36,26 @@ export const metadata: Metadata = {
   description: "Track Blox Fruits trading values, demand trends, and market insights. The most comprehensive fruit value database for serious traders.",
   keywords: ["Blox Fruits", "trading values", "fruit values", "Blox Fruits market", "Blox Fruits trading", "fruit prices"],
   metadataBase: new URL(siteUrl),
-  icons: { icon: "/logo.png", apple: "/logo.png" },
+  icons: { icon: "/tab-icon.png", apple: "/apple-touch-icon.png", shortcut: "/tab-icon.png" },
+  manifest: "/manifest.json",
   openGraph: {
     title: "BloxFruitsWorth | Premium Blox Fruits Trading Values",
     description: "Track Blox Fruits trading values, demand trends, and market insights.",
     type: "website",
     siteName: "BloxFruitsWorth",
     locale: "en_US",
+    url: siteUrl,
     images: [{ url: `${siteUrl}/opengraph-image`, width: 1200, height: 630, alt: "BloxFruitsWorth" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "BloxFruitsWorth | Premium Blox Fruits Trading Values",
     description: "Track Blox Fruits trading values, demand trends, and market insights.",
+    images: [`${siteUrl}/opengraph-image`],
   },
-  verification: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION
-    ? { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION }
-    : undefined,
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE,
+  },
 };
 
 export default function RootLayout({
@@ -107,6 +117,11 @@ export default function RootLayout({
         )}
         <ErrorBoundary><AuthProvider>{children}</AuthProvider></ErrorBoundary>
         <MobileNav />
+        <Suspense>
+          <GoogleAnalytics />
+        </Suspense>
+        <Analytics />
+        <SpeedInsights />
         {adsenseId && (
           <Script
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`}

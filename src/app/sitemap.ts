@@ -3,7 +3,7 @@ import itemsData from "@/lib/items";
 import { fruits } from "@/data/fruits";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bloxfruitsworth.example";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bloxworth-three.vercel.app";
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: new Date(), changeFrequency: "daily" as const, priority: 1.0 },
